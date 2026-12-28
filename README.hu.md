@@ -52,13 +52,13 @@ A normál megoldás ép akkumulátort és támogatott USB-töltőt használ. A r
 
 A tablet indításához szükség lehet a külső tápellátás teljes megszakítására, majd visszakapcsolására és kézi bekapcsolásra. Hozzáférhető tápkapcsoló ajánlott. Áramszünet után várhatóan elegendő a kézi indítás, de ezt még nem igazoltuk.
 
-[Projektállapot](docs/status.md) · [Közreműködés](CONTRIBUTING.md) · [Biztonság](SECURITY.md) · [Licenc](LICENSE)
+[Projektállapot](docs/status.hu.md) · [Közreműködés](CONTRIBUTING.hu.md) · [Biztonság](SECURITY.hu.md) · [Licenc](LICENSE.hu.md)
 
 ## Licenc és köszönet
 
-A saját szkriptek, mintakonfigurációk és CAD az AGPL-3.0 licenc alatt kerülnek közlésre. Az upstream Tile Screen és Tessera önálló AGPL-3.0 projektek, saját szerzőkkel. Az eredeti és módosított APK-kat jelenleg nem terjesztjük. A projekt független a Samsung, Home Assistant, ESPHome és Autodesk gyártóktól/projektektől.
+A saját szkriptek, mintakonfigurációk és CAD az AGPL-3.0 licenc alatt kerülnek közlésre. Az eredeti projekt Tile Screen és Tessera önálló AGPL-3.0 projektek, saját szerzőkkel. Az eredeti és módosított APK-kat jelenleg nem terjesztjük. A projekt független a Samsung, Home Assistant, ESPHome és Autodesk gyártóktól/projektektől.
 
-A hozzájárulásokat, illesztési tapasztalatokat és reprodukálható hibajelentéseket szívesen fogadjuk. Napló feltöltése előtt lásd: [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md).
+A hozzájárulásokat, illesztési tapasztalatokat és reprodukálható hibajelentéseket szívesen fogadjuk. Napló feltöltése előtt lásd: [Közreműködés](CONTRIBUTING.hu.md), [Biztonság](SECURITY.hu.md).
 
 ## 8. A végeredmény
 

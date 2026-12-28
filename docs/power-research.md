@@ -30,4 +30,4 @@ Installation and reboot of the reference device succeeded according to the owner
 - [Android BatteryService](https://github.com/LineageOS/android_frameworks_base/blob/cm-14.1/services/core/java/com/android/server/BatteryService.java): Android battery data and graceful shutdown. Test mode also freezes Android temperature updates.
 - BMS/power supply: sampled readings cannot rule out short voltage transients; the exact cause of hard shutdown remains unverified.
 
-[Power and assembly](../hardware/power-build.md) · [ADB tools](../tools/README.md)
+[Power and assembly](../hardware/power-build.md) · [ADB tools](../tools/README.en.md)

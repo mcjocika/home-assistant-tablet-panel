@@ -31,7 +31,7 @@ A referenciapanel natív klienssel működik. A nagy kezelőgombok mellett kamer
 4. Ellenőrizd a [nyomtatható tartót](hardware/README.hu.md) a szeletelőben, és próbaillesztés után nyomtasd ki. A V2.5 szerkeszthető forrás és a korábbi V2 STL/STEP külön revízió.
 5. Hibakereséshez használd a [csak olvasó ADB eszközöket](tools/README.md).
 
-![A rendszer kapcsolati ábrája](docs/images/architecture.svg)
+![A rendszer kapcsolati ábrája](docs/images/architecture.hu.svg)
 
 ## Állapot
 

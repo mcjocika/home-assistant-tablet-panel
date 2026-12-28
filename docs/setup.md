@@ -6,7 +6,7 @@
 
 Start with an operational device and a safe, supported power arrangement. Back up your personal data and verify the exact model and CPU architecture. The reference GT-P5220 is x86, not ARM. Android 7.1 is obsolete: keep the tablet on a trusted network, avoid exposing it directly to the internet, and do not use it to store sensitive accounts.
 
-Reference: GT-P5220 with LineageOS 14.1. Clean installation and newer upstream versions: pending validation.
+Reference: GT-P5220 with LineageOS 14.1. The reference device is operational; a full clean reinstall and newer versions have not been independently retested.
 
 See the [model-specific LineageOS installation guide](firmware.md) for ROM and recovery sources and the operation sequence.
 
@@ -14,9 +14,11 @@ See the [model-specific LineageOS installation guide](firmware.md) for ROM and r
 
 1. Install Home Assistant OS using the [official installation guide](https://www.home-assistant.io/installation/). Reference system: HA OS. Minimum Core/OS version: undetermined. Container/Core alone does not include the Apps store.
 2. In HA, Settings → Apps (older releases: Add-ons) → Install app/Add-on Store → three-dot menu → Repositories: add `https://github.com/MaxGramser/homeassistant_espscreen`. Install and start Tessera Screen Manager; enable start on boot and sidebar visibility. Reference Tessera 0.4.133; newer versions may differ.
-3. Install a trusted compatible Tile Screen APK using `adb install -r TileScreen.apk` over USB or the Android package installer. The supplied modified Tile Screen APK details and publication gate are [here](app-build.en.md). Open the app and join the same trusted local network as HA. Press Home and select Tile Screen as launcher only after checking how to return to the original launcher.
-4. Settings → Devices and services → ESPHome: add the discovered tablet and enable its option to perform Home Assistant actions. The separate ESPHome Device Builder app is optional. If discovery fails, verify LAN reachability and consult the [Tile Screen documentation](https://github.com/tek79/tilescreen).
-5. Open Tessera from the sidebar, select the screen, configure pages, save and test entity actions. Make a backup before importing example layouts.
+3. See the [Tessera documentation](https://github.com/agillis/tessera) for version details.
+4. Select a compatible APK from the [Tile Screen releases](https://github.com/tek79/tilescreen/releases). If no suitable binary is available, consult the original project's build instructions. Publication of this project's modified APK is deferred until its source has been checked.
+5. Install a trusted compatible Tile Screen APK using `adb install -r TileScreen.apk` over USB or the Android package installer. The modified Tile Screen APK details and publication status are [here](app-build.en.md). Open the app and join the same trusted local network as HA. Press Home and select Tile Screen as launcher only after checking how to return to the original launcher.
+6. Settings → Devices and services → ESPHome: add the discovered tablet and enable its option to perform Home Assistant actions. The separate ESPHome Device Builder app is optional. If discovery fails, verify LAN reachability and consult the [Tile Screen documentation](https://github.com/tek79/tilescreen).
+7. Open Tessera from the sidebar, select the screen, configure pages, save and test entity actions. Make a backup before importing example layouts.
 
 See the [Tessera documentation](https://github.com/agillis/tessera) and [Tile Screen releases](https://github.com/tek79/tilescreen/releases) for compatible versions. Open the paired screen in landscape orientation and start with a 4-column × 3-row grid.
 
@@ -44,6 +46,6 @@ Android platform tools: [official download](https://developer.android.com/tools/
 
 ## 5. Mount and validate
 
-See [hardware enclosure](../hardware/README.md). Check clearances and cable access before wall mounting; make sure the enclosure cannot drop or trap excessive heat. Test the normal power setup and the panel independently before any custom electronics experiment. Batteryless power is an open research item, not an installation prerequisite.
+See [hardware enclosure](../hardware/README.md). Check clearances and cable access before wall mounting; make sure the enclosure cannot drop or trap excessive heat. Test the normal power setup and the panel independently before any custom electronics experiment. Batteryless power is not an installation prerequisite. The reference is operational and long-term testing is underway.
 
 See [actual build photographs and reference power topology](../hardware/power-build.md).

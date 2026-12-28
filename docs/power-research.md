@@ -17,8 +17,30 @@
 | AC indication simulation | 75% → 72%; kernel discharge estimate continued |
 | Android 100% simulation | Kernel telemetry continues updating; live BatteryService restoration possible |
 | Battery Guard (300 s) | 263 samples; 67% → 66%; 3.954–4.044 V; 30.7–33.0 °C; Good; restoration: passed |
-| Zero-percent trial | Extended supervised testing in progress |
+| Battery Guard V0.3 — extended trial | 11:19:58–16:27:32 CET; 61% → 1%; Android 100%; no shutdown reported |
+| Zero-percent trial | 0% not reached in the supplied samples |
 | Stable 24/7 operation | Not validated |
+
+## Extended supervised trial — 2026-12-28
+
+[Download measurement extract (CSV)](measurements/2026-12-28-battery-guard.csv)
+
+| Metric | Value |
+|---|---|
+| Duration to final status query | 5 hours 7 minutes 34 seconds |
+| Unique supplied samples | 151 (not a continuous log) |
+| Kernel-reported charge level | 61% → 1% |
+| Android BatteryService | 100% in every supplied sample |
+| Voltage (samples) | 3.982–4.065 V |
+| Temperature (samples) | 34.8–37.3 °C |
+| Kernel health | Good in every sample |
+| 1% samples | 78, from 15:47:48 to 16:27:27 |
+
+Final status: 16:27:32, 1%, 4.015 V, 36.2 °C; Battery Guard running. Android's temperature and voltage readings remained at 34.8 °C and 4.026 V respectively. No result is available for reaching 0%, the end of the test or automatic restart.
+
+### Long-term operation
+
+LineageOS 14.1 BatteryService test mode suspends all live BatteryService updates when the level is overridden. This version's source does not expose separate temperature, voltage or health setters through that shell interface. V0.3 is a supervised, time-limited diagnostic, not a permanent 24/7 service. Long-term operation requires a targeted correction of the false charge estimate, with live safety telemetry, restoration of normal Android behavior on faults and validation of independent hardware protection.
 
 ## Functional layers
 

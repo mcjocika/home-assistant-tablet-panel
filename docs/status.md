@@ -12,6 +12,8 @@
 | V2 keret | Korábbi STL/STEP elérhető | Earlier STL/STEP available |
 | Cellamentes táplálás | Kísérleti; 24/7 stabilitás nem igazolt | Experimental; 24/7 stability unverified |
 | ADB teszt | 300 s, 263 minta, 67→66%, visszaállítás sikeres | 300 s, 263 samples, 67→66%, restoration passed |
-| 0%-os próba / Zero-percent test | Folyamatban lévő vizsgálati szakasz | Current investigation phase |
+| Hosszú felügyelt próba / Extended supervised trial | 5 óra 7 perc; 61→1%; Android 100%; 151 közölt minta | 5 h 7 min; 61→1%; Android 100%; 151 supplied samples |
+| 0%-os próba / Zero-percent test | 0% nem szerepel a közölt mintákban | 0% not observed in supplied samples |
+| Automatikus indítás / Automatic startup | Tartós felülbírálás nem kiadott; élő védelmi telemetria szükséges | Permanent override unreleased; live safety telemetry required |
 
 [Hardver / Hardware](../hardware/README.hu.md) · [Mérés / Measurement](power-research.hu.md) · [APK](app-build.md)

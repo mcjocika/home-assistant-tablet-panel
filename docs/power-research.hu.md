@@ -17,8 +17,30 @@
 | AC-jelzés szimulációja | 75% → 72%; a kernel merülése folytatódott |
 | Android 100% szimuláció | Kerneladat változatlanul tovább frissül; gyári állapot visszaállítható |
 | Battery Guard (300 s) | 263 minta; 67% → 66%; 3,954–4,044 V; 30,7–33,0 °C; Good; visszaállítás: sikeres |
-| 0%-os vizsgálat | Hosszú, felügyelt teszt folyamatban |
+| Battery Guard V0.3 — hosszú próba | 11:19:58–16:27:32 CET; 61% → 1%; Android 100%; nem jelentettek leállást |
+| 0%-os vizsgálat | A közölt mintákban nem érte el a 0%-ot |
 | Stabil 24/7 működés | Nem igazolt |
+
+## Hosszú, felügyelt próba – 2026-12-28
+
+[Letölthető mérési kivonat (CSV)](measurements/2026-12-28-battery-guard.csv)
+
+| Mutató | Érték |
+|---|---|
+| Időtartam a státuszlekérdezésig | 5 óra 7 perc 34 másodperc |
+| Egyedi, közölt minták | 151 (nem folytonos napló) |
+| Kernel által jelentett töltöttség | 61% → 1% |
+| Android BatteryService | Minden közölt mintában 100% |
+| Feszültség (minták) | 3,982–4,065 V |
+| Hőmérséklet (minták) | 34,8–37,3 °C |
+| Kernel health | Good, minden mintában |
+| 1%-os minták | 78, 15:47:48 és 16:27:27 között |
+
+Az utolsó státusz: 16:27:32, 1%, 4,015 V, 36,2 °C; Battery Guard futott. Az Android hőmérsékletjelzése eközben 34,8 °C-on, a feszültségjelzése 4,026 V-on maradt. A 0% eléréséről, a teszt végét követő állapotról és az automatikus újraindításról nincs mérési eredmény.
+
+### Tartós üzem
+
+A LineageOS 14.1 BatteryService tesztmódjában a töltöttség felülbírálása az összes élő BatteryService-adat frissítését felfüggeszti. A verzió forráskódjában a hőmérséklet, feszültség és health külön nem állítható be ezzel a shell felülettel. A V0.3 felügyelt, időkorlátos diagnosztikai eszköz, nem telepíthető állandó 24/7 szolgáltatásként. A tartós megoldás követelménye a téves töltöttségbecslés célzott kezelése, élő védelmi adatokkal, hibánál normál Android-működésre visszatéréssel, valamint a független hardvervédelmek igazolásával.
 
 ## Működési rétegek
 

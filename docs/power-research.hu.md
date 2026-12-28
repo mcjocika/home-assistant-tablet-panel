@@ -10,13 +10,13 @@ GT-P5220, kernel: `3.4.34-lineage-gc918a88`, MAX17050 töltöttségmérő. A ref
 
 Az Android 100%-os tesztértéke mellett a kernel tovább mérte az adatokat, de a BatteryService feszültség- és hőmérsékletjelzése befagyott. Ezért ezt a módszert nem választottuk tartós megoldásnak.
 
-A hosszabb próba 151 közölt mintájában a kernel 61%-ról 1%-ra csökkent, az Android 100%-ot mutatott. Feszültség: 3,982–4,065 V; hőmérséklet: 34,8–37,3 °C; állapot: Good. Leállást nem jelentettek. A minták nem folytonosak, 0%-os eredmény nincs.
+A hosszabb próba 151 közölt mintájában a kernel 61%-ról 1%-ra csökkent, az Android 100%-ot mutatott. Feszültség: 3,982–4,065 V; hőmérséklet: 34,8–37,3 °C; állapot: jó (Good). Leállást nem jelentettek. A minták nem folytonosak, 0%-os eredmény nincs.
 
 [Mérési kivonat (CSV)](measurements/2026-12-28-battery-guard.csv)
 
 ## 3. Célzott töltöttségkezelés
 
-A V2 célzott próba után az Android tesztmódját sikeresen megszüntettük. A BatteryService 100%-ot, 4,008 V-ot, 36,1 °C-ot és Good állapotot mutatott. A független töltöttségmérő 1%-ot jelzett; az élő adatfrissítés helyreállt.
+A V2 célzott próba után az Android tesztmódját sikeresen megszüntettük. A BatteryService 100%-ot, 4,008 V-ot, 36,1 °C-ot és jó (Good) állapotot mutatott. A független töltöttségmérő 1%-ot jelzett; az élő adatfrissítés helyreállt.
 
 ## 4. Folyamatos automatikus működés
 

@@ -2,9 +2,9 @@
 
 [🇬🇧 English](service.md) · [Főoldal](../../README.hu.md) · [ADB eszközök](../README.hu.md)
 
-A szolgáltatás a V2 célzott töltöttség-felülbírálását használja, időkorlát nélkül. Csak megfelelő tápellátási adatok mellett tartja a panel által olvasott töltöttséget 100%-on. A független fuel gauge, feszültség, hőmérséklet és az akkumulátorállapot olvasása változatlan. A watchdog hibánál visszaállítja az eredeti töltöttségadatot; ugyanabban a rendszerindítási ciklusban nincs automatikus újrapróbálkozás. A napló automatikusan forog.
+A szolgáltatás a V2 célzott töltöttség-felülbírálását használja, időkorlát nélkül. Csak megfelelő tápellátási adatok mellett tartja a panel által olvasott töltöttséget 100%-on. A független töltöttségmérő, feszültség, hőmérséklet és az akkumulátorállapot olvasása változatlan. A felügyeleti folyamat hibánál visszaállítja az eredeti töltöttségadatot; ugyanabban a rendszerindítási ciklusban nincs automatikus újrapróbálkozás. A naplófájlok automatikusan cserélődnek.
 
-Működési feltételek: 3,95–4,12 V, 15–40 °C, Good, present=1 és érvényes független fuel gauge adatok. Ezek a referenciapróba feltételei. [Tápellátás](../../hardware/power-build.hu.md).
+Működési feltételek: 3,95–4,12 V, 15–40 °C, jó állapot (Good), present=1 és érvényes független töltöttségmérő adatok. Ezek a referenciapróba feltételei. [Tápellátás](../../hardware/power-build.hu.md).
 
 Kiadási állapot: a V2 célzott átállása működött a referenciaeszközön. A folyamatos indítócsomag szimulált telepítési és hibakezelési próbája sikeres; a készülékes újraindítás a tulajdonos visszajelzése szerint sikeres, a hosszú távú teszt folyamatban van.
 
@@ -30,7 +30,7 @@ Telepítés:
 adb shell "su -c 'sh /data/local/tmp/panel-install-service.sh'"
 ```
 
-`SERVICE_INSTALLED_NEXT_RESTART` jelzi a sikeres telepítést. Az ismert korábbi panel-indítóhook mentése automatikus, más userinit fájlt a telepítő nem ír felül. Nem módosítja az éppen futó guardot, és nem indítja újra a tabletet.
+`SERVICE_INSTALLED_NEXT_RESTART` jelzi a sikeres telepítést. Az ismert korábbi panelindító szkript mentése automatikus, más userinit fájlt a telepítő nem ír felül. Nem módosítja az éppen futó felügyeletet, és nem indítja újra a tabletet.
 
 Ellenőrzés:
 
@@ -46,7 +46,7 @@ Sikeres telepítés után, a készülék mellett:
 adb reboot
 ```
 
-Várd meg a rendszer és a hálózat felállását. ADB Wi-Fi esetén szükség szerint csatlakozz újra a saját eszközed IP-címével. Ha az eredeti töltöttség eléri a 0%-ot, a készülék a boot hook előtt is leállhat.
+Várd meg a rendszer és a hálózat felállását. ADB Wi-Fi esetén szükség szerint csatlakozz újra a saját eszközed IP-címével. Ha az eredeti töltöttség eléri a 0%-ot, a készülék a rendszerindító szkript előtt is leállhat.
 
 ## 4. Állapot
 
@@ -54,7 +54,7 @@ Várd meg a rendszer és a hálózat felállását. ADB Wi-Fi esetén szükség 
 adb shell "su -c 'sh /data/local/tablet-panel-service/panel-capacity-service.sh status'"
 ```
 
-A megfelelő állapot: `GUARD_ACTIVE`, healthd level 100, élő feszültség és hőmérséklet, független SOC, nincs BatteryService tesztmód.
+A megfelelő állapot: `GUARD_ACTIVE`, a healthd töltöttségértéke 100%, élő feszültség és hőmérséklet, független SOC, nincs BatteryService tesztmód.
 
 A rendszerindító naplója:
 

@@ -56,7 +56,7 @@ A tablet indításához szükség lehet a külső tápellátás teljes megszakí
 
 ## Licenc és köszönet
 
-A saját szkriptek, mintakonfigurációk és CAD az AGPL-3.0 licenc alatt kerülnek közlésre. Az eredeti projekt Tile Screen és Tessera önálló AGPL-3.0 projektek, saját szerzőkkel. Az eredeti és módosított APK-kat jelenleg nem terjesztjük. A projekt független a Samsung, Home Assistant, ESPHome és Autodesk gyártóktól/projektektől.
+A saját szkriptek, mintakonfigurációk és CAD az AGPL-3.0 licenc alatt kerülnek közlésre. A Tile Screen és a Tessera önálló AGPL-3.0 licencű projektek, saját szerzőkkel. Az eredeti és módosított APK-kat jelenleg nem terjesztjük. A módosított APK közzététele a hozzá tartozó forráskód ellenőrzése után történhet. A projekt független a Samsung, Home Assistant, ESPHome és Autodesk gyártóktól/projektektől.
 
 A hozzájárulásokat, illesztési tapasztalatokat és reprodukálható hibajelentéseket szívesen fogadjuk. Napló feltöltése előtt lásd: [Közreműködés](CONTRIBUTING.hu.md), [Biztonság](SECURITY.hu.md).
 

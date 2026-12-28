@@ -1,10 +1,19 @@
 # Dokumentáció / Documentation
 
-| Téma / Topic | 🇭🇺 Magyar | 🇬🇧 English |
-|---|---|---|
-| LineageOS | [Telepítés](firmware.hu.md) | [Installation](firmware.md) |
-| Home Assistant, Tessera | [Beállítás](setup.hu.md) | [Setup](setup.md) |
-| Tile Screen APK | [Alkalmazás](app-build.md#magyar) | [Application](app-build.md#english) |
-| Tápellátási vizsgálat / Power research | [Mérések](power-research.hu.md) | [Measurements](power-research.md) |
-| Állapot / Status | [Kiadási állapot / Release status](status.md) | [Kiadási állapot / Release status](status.md) |
-| Fényképek és kapcsolási rajz / Photos and topology | [Hardver](../hardware/power-build.hu.md) | [Hardware](../hardware/power-build.md) |
+## 🇭🇺 Magyar
+
+- [LineageOS telepítése](firmware.hu.md)
+- [Home Assistant és Tessera](setup.hu.md)
+- [Tile Screen alkalmazás](app-build.hu.md)
+- [Tápellátási mérések](power-research.hu.md)
+- [Fényképes útmutató](../hardware/power-build.hu.md)
+- [Projektállapot](status.hu.md)
+
+## 🇬🇧 English
+
+- [LineageOS installation](firmware.md)
+- [Home Assistant and Tessera](setup.md)
+- [Tile Screen application](app-build.en.md)
+- [Power measurements](power-research.md)
+- [Illustrated guide](../hardware/power-build.md)
+- [Project status](status.en.md)

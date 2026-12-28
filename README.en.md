@@ -6,7 +6,7 @@ Give an old tablet a second life as a wall-mounted, touch-first Home Assistant c
 
 ![Actual wall-mounted tablet panel, private camera views redacted](docs/images/build/mounted-panel-redacted.webp)
 
-*Installed reference panel, 2026-12-24.*
+*Installed reference panel.*
 
 **Documentation:** [LineageOS installation](docs/firmware.md) · [Tile Screen APK details](docs/app-build.md) · [Photo build and power topology](hardware/power-build.md)
 
@@ -38,7 +38,9 @@ The reference panel runs a native client. The design prioritizes large controls,
 - **Working on the reference installation:** native panel and wall mounting, Tile Screen/Tessera pairing.
 - **Provided now:** bilingual documentation, example layouts, CAD scripts, historical printable STL/STEP archive, original design illustrations and read-only diagnostics.
 - **Not yet included:** public distribution of the supplied custom APK pending its exact corresponding modified source; corresponding modified source pending.
-- **Experimental:** batteryless power conversion and AC-state reporting. Not validated for unattended 24/7 service. Do not copy it as an installation recipe.
+- **Operational reference:** continuous battery monitoring started automatically after reboot. Long-term testing is underway.
+
+Starting the tablet may require fully disconnecting and restoring external power, followed by manual power-on. An accessible power switch is recommended. Manual startup after a power outage is expected to suffice but remains unverified. Long-term safety of batteryless operation has not been established; normal installation should use an intact battery and supported charger.
 
 See [status and roadmap](docs/status.md) and [power research](docs/power-research.md).
 

@@ -48,7 +48,7 @@ A `/sys/class/power_supply/battery/capacity` fájl ideiglenes bind mountja 90 m�
 
 A LineageOS `healthd` [forráskódja](https://github.com/LineageOS/android_system_core/blob/cm-14.1/healthd/BatteryMonitor.cpp) külön olvassa a töltöttség- és védelmi adatokat. A `90userinit` script a `/data/local/userinit.sh` automatikus futtatását támogatja; tartós telepítés és automatikus újraindítás nem igazolt. A [felügyelt célzott próba](../tools/experimental/README.md) kísérleti.
 
-Az összetett próba 16:58:34-kor aktív volt: healthd 100%, 4,021 V, 35,9 °C; BatteryService tesztmód még aktív. Az eredetinek szánt bind-mount alias 100%-ot mutatott, a külön fuel gauge 1%-ot, a raw SOC 129-et. A V2 közvetlenül a független fuel gauge fájlokat olvassa. Ez a V1-próba előtti állapot.
+Az összetett próba 16:58:34-kor aktív volt: healthd 100%, 4,021 V, 35,9 °C; BatteryService tesztmód még aktív. Az eredetinek szánt bind-mount alias 100%-ot mutatott, a külön fuel gauge 1%-ot, a raw SOC 129-et. A V2 közvetlenül a független fuel gauge fájlokat olvassa. 
 
 ### V2 átállás — 17:05:25 CET
 
@@ -68,6 +68,4 @@ A BatteryService tesztmód megszűnt; a célzott V2 próba működött. Az élő
 - [Android BatteryService](https://github.com/LineageOS/android_frameworks_base/blob/cm-14.1/services/core/java/com/android/server/BatteryService.java): Android akkumulátoradat és szabályos leállítás. A tesztüzemmód az Android hőmérséklet-frissítését is befagyasztja.
 - BMS/tápegység: a mintavétel nem zárja ki a rövid tranziens feszültségesést; a teljes leállás pontos oka még nem igazolt.
 
-## Üzembe helyezési feltételek
-
-A cellamentes prototípus nem minősített 24/7 táplálás. Tartós használathoz független túláram- és hővédelem, tranziens- és hibavizsgálat, biztonságos leállítás és helyreállítás szükséges. A nyilvános [ADB naplózók](../tools/README.md) csak olvasási műveleteket végeznek; a célzott kísérleti teszt elkülönített eszköz.
+[Tápellátás és szerelés](../hardware/power-build.hu.md) · [ADB eszközök](../tools/README.md)

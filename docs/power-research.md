@@ -48,7 +48,7 @@ A temporary bind mount over `/sys/class/power_supply/battery/capacity` passed a 
 
 LineageOS `healthd` [source](https://github.com/LineageOS/android_system_core/blob/cm-14.1/healthd/BatteryMonitor.cpp) reads charge level and safety telemetry separately. The `90userinit` script supports automatically executing `/data/local/userinit.sh`; permanent installation and automatic restart are not validated. The [supervised selective trial](../tools/experimental/README.md) is experimental.
 
-The combined trial was active at 16:58:34: healthd 100%, 4.021 V, 35.9 °C; BatteryService test mode still active. The attempted original-capacity bind alias showed 100%, while the independent fuel gauge reported 1% and raw SOC 129. V2 reads the independent fuel gauge files directly. This was the V1 trial state.
+The combined trial was active at 16:58:34: healthd 100%, 4.021 V, 35.9 °C; BatteryService test mode still active. The attempted original-capacity bind alias showed 100%, while the independent fuel gauge reported 1% and raw SOC 129. V2 reads the independent fuel gauge files directly. 
 
 ### V2 handover — 17:05:25 CET
 
@@ -68,6 +68,4 @@ BatteryService test mode ended; the selective V2 trial operated successfully. Li
 - [Android BatteryService](https://github.com/LineageOS/android_frameworks_base/blob/cm-14.1/services/core/java/com/android/server/BatteryService.java): Android battery data and graceful shutdown. Test mode also freezes Android temperature updates.
 - BMS/power supply: sampled readings cannot rule out short voltage transients; the exact cause of hard shutdown remains unverified.
 
-## Commissioning requirements
-
-The batteryless prototype is not a certified 24/7 supply. Long-term service requires independent overcurrent and thermal protection, transient and fault testing, safe shutdown and recovery. Public [ADB loggers](../tools/README.md) are read-only; the selective experimental trial is separate.
+[Power and assembly](../hardware/power-build.md) · [ADB tools](../tools/README.md)

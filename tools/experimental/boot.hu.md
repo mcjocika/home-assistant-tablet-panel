@@ -1,15 +1,15 @@
-# Battery Guard – automatikus indítás
+# Battery Guard – korábbi, időkorlátos indítási próba
 
-[English](boot.md) · [ADB eszközök](../README.md) · [Folyamatos üzemű változat](service.hu.md)
+[English](boot.md) · [ADB eszközök](../README.hu.md) · [Folyamatos üzemű változat](service.hu.md)
 
-A GT-P5220 LineageOS 14.1 referencia támogatja a `/data/local/userinit.sh` futtatását. A telepítő a V2 célzott töltöttség-felülbírálására épül. A feszültség, hőmérséklet, health, present és töltőállapot élő adat marad. A 10 órás felügyelt rendszerindítási próba külön watchdogot és hibánál visszaállítást használ. A futó V2-t a telepítő nem módosítja. Készülékes újraindítási teszt: függőben.
+A GT-P5220 LineageOS 14.1 referencia támogatja a `/data/local/userinit.sh` futtatását. A telepítő a V2 célzott töltöttség-felülbírálására épül. A feszültség, hőmérséklet, health, present és töltőállapot élő adat marad. A 10 órás felügyelt rendszerindítási próba külön watchdogot és hibánál visszaállítást használ. A futó V2-t a telepítő nem módosítja. Ennek a korábbi csomagnak a külön újraindítási próbája nem igazolt; a jelenlegi folyamatos szolgáltatás újraindítása sikeres volt.
 
-## Letöltés
+## 1. Letöltés
 
 Nyisd meg az egyfájlos [telepítőt](panel-install-boot.sh), majd a GitHub **Download raw file** gombjával töltsd le.
 
 
-## Telepítés
+## 2. Telepítés
 
 Feltöltés ADB-n:
 
@@ -31,7 +31,7 @@ A telepített hook ellenőrzése:
 adb shell "su -c 'ls -l /data/local/userinit.sh /data/local/tablet-panel/panel-capacity-boot.sh'"
 ```
 
-## Első indítás
+## 3. Első indítás
 
 A következő újraindításkor a guard a userinit hookból indul. Az újraindítás kézzel, felügyelet mellett történjen. Az eredeti töltöttség 0%-ánál az Android esetleg még az indítóhook előtt leállhat.
 
@@ -55,7 +55,7 @@ adb shell dumpsys battery
 
 A sikeres működés jele: `TRIAL_ACTIVE`, healthd level 100, a fuel gauge külön értéke, frissülő feszültség és hőmérséklet, valamint nincs `UPDATES STOPPED`.
 
-## Kikapcsolás
+## 4. Kikapcsolás
 
 A következő parancs letiltja a guardot és visszaállítja az eredeti töltöttséget. Alacsony fuel gauge értéknél ez a tablet leállását okozhatja:
 

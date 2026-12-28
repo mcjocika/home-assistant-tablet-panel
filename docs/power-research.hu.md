@@ -30,4 +30,4 @@ A folyamatos szolgáltatás telepítése és a referencia újraindítása sikere
 - [Android BatteryService](https://github.com/LineageOS/android_frameworks_base/blob/cm-14.1/services/core/java/com/android/server/BatteryService.java): Android akkumulátoradat és szabályos leállítás. A tesztüzemmód az Android hőmérséklet-frissítését is befagyasztja.
 - BMS/tápegység: a mintavétel nem zárja ki a rövid tranziens feszültségesést; a teljes leállás pontos oka még nem igazolt.
 
-[Tápellátás és szerelés](../hardware/power-build.hu.md) · [ADB eszközök](../tools/README.md)
+[Tápellátás és szerelés](../hardware/power-build.hu.md) · [ADB eszközök](../tools/README.hu.md)

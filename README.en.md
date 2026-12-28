@@ -46,7 +46,7 @@ The standard installation uses an intact battery and supported USB charger. The 
 - [Illustrated power documentation](hardware/power-build.md)
 - [Measurement results](docs/power-research.md)
 - [Continuous service](tools/experimental/service.md)
-- [ADB diagnostics](tools/README.md)
+- [ADB diagnostics](tools/README.en.md)
 
 ## 7. Operating experience
 

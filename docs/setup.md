@@ -1,6 +1,6 @@
 # Setup (English)
 
-[Magyar](setup.hu.md)
+[🇭🇺 Magyar](setup.hu.md) · [Home](../README.en.md)
 
 ## 1. Prepare an old tablet
 
@@ -26,17 +26,17 @@ The public layout is derived from the project's v04 example and is not an export
 
 Replace every `example_` entity with one from your own Home Assistant instance. The built-in clock and energy tile support depend on your version. The optional selector is a separate media integration and is not a universal provided media browser. Replace it with a normal media player tile if you don't use it.
 
-| Page | Purpose |
-|---|---|
-| Home | Clock, weather, climate, lighting navigation, two refreshed camera tiles |
-| Cameras | Seven camera slots; only two use live picture refresh; other tiles open on tap |
-| Lights | Generic indoor/outdoor controls |
-| Energy | Example power and metering entities |
-| Music & radio | Media player and optional selection helper |
+- **Home:** Clock, weather, climate, lighting navigation, two refreshed camera tiles
+- **Cameras:** Seven camera slots; only two use live picture refresh; other tiles open on tap
+- **Lights:** Generic indoor/outdoor controls
+- **Energy:** Example power and metering entities
+- **Music & radio:** Media player and optional selection helper
 
 Select **Live picture** only for the two cameras you want to refresh on a page. Other camera tiles should open on demand. On old hardware, start with a slower refresh interval and check memory, responsiveness and camera privacy. The actual live-picture capability varies by firmware and Manager version; the label is not a guarantee of full-rate streaming.
 
 Save and send the layout, then confirm each entity on the tablet. Add media and weather only after the simple clock/light test passes.
+
+[Display layouts](../layouts/README.en.md) · [Media playback](../home-assistant/README.en.md)
 
 ## 4. ADB diagnostics (optional)
 

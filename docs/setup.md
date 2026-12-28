@@ -40,7 +40,7 @@ Save and send the layout, then confirm each entity on the tablet. Add media and 
 
 ## 4. ADB diagnostics (optional)
 
-Android platform tools: [official download](https://developer.android.com/tools/releases/platform-tools). Only enable ADB temporarily on a trusted network; legacy ADB-over-TCP does not provide modern transport protection. Disable remote debugging when it is not needed. Diagnostic scripts in [tools](../tools/README.md) use a user-selected device, not a hardcoded IP or credentials. They do not change battery properties or need root.
+Android platform tools: [official download](https://developer.android.com/tools/releases/platform-tools). Only enable ADB temporarily on a trusted network; legacy ADB-over-TCP does not provide modern transport protection. Disable remote debugging when it is not needed. Diagnostic scripts in [tools](../tools/README.en.md) use a user-selected device, not a hardcoded IP or credentials. They do not change battery properties or need root.
 
 ## 5. Mount and validate
 

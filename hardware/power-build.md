@@ -1,41 +1,64 @@
-# Power and batteryless prototype photo documentation
+# Power supply – illustrated guide
 
-[Magyar](power-build.hu.md) · [Research](../docs/power-research.md)
+[🇭🇺 Magyar](power-build.hu.md) · [Home](../README.en.md)
 
-**Normal installation does not require battery removal.** The batteryless reference prototype sometimes shuts down completely and is not a validated, reproducible 24/7 power design. Keeping the original battery protection board alone does not demonstrate effective protection. Diagram: prototype topology; construction approval: none.
+Normal installation requires only an intact battery and supported USB charger. The following photographs document the separate batteryless reference prototype. Long-term electrical safety and complete wiring verification remain unconfirmed.
+
+## 1. Power topology
 
 ![Functional power topology](../docs/images/build/power-topology.svg)
 
-## 1. Components and actual photos (2026-12-26)
+## 2. DC–DC module
 
-| Part | Observation |
-|---|---|
-| Original battery pack | Six-wire connector (two red, two blue, two black in the pictured orientation) and central protection board |
-| DC–DC | SCT2650-based module, HW-636B V0.0.5, 6–60 V input, 3.3–40 V output, MAX 5 A. The marking does not establish continuous board-level ratings. [IC datasheet](https://www.silicontent.com/uploads/20251127/caadbd233ed48dd936b59db1f54b0050.pdf) |
-| Reference output | 4.05 V prototype setting; not a universal safety limit |
-| Wake button | Momentary button between B1− and the sixth black connector wire. This may bridge a protection switching path; its behavior and suitability are unverified. |
-| Input supply | A prior intercom supply measured 23.6 V DC unloaded; capacity, isolation and actual final source have not been independently documented. Do not load an intercom supply without verification. |
+SCT2650, HW-636B V0.0.5. The reference output setting is 4.05 V, not a universal safety limit. Board markings do not establish continuous load ratings.
 
-![Referenced DC–DC module front](../docs/images/build/buck-front.webp)
-![Board markings on reverse](../docs/images/build/buck-back.webp)
+![DC–DC module front](../docs/images/build/buck-front.webp)
 
-![Original battery pack connector](../docs/images/build/battery-pack-connector.webp)
-![GT-P5220 motherboard connector](../docs/images/build/motherboard-connector.webp)
-![Retained protection board after the owner removed cells](../docs/images/build/retained-bms.webp)
+![DC–DC module reverse and markings](../docs/images/build/buck-back.webp)
 
-## 2. Reproducible normal installation sequence (USB-powered)
+## 3. Battery pack and connectors
+
+Original six-wire battery connector:
+
+![Battery pack](../docs/images/build/battery-pack-connector.webp)
+
+Motherboard connector:
+
+![Motherboard connector](../docs/images/build/motherboard-connector.webp)
+
+Protection board retained in the reference:
+
+![Protection board](../docs/images/build/retained-bms.webp)
+
+Wire colors alone do not establish function or polarity. Retaining the protection board does not establish effective protection. Bypassing the BMS is not recommended; the batteryless design is not a general wiring guide.
+
+## 4. Reproducible normal installation sequence (USB-powered)
 
 1. On a workbench with an intact battery, verify software and function: [firmware](../docs/firmware.md) and [setup](../docs/setup.md).
 2. Do not charge or dismantle a damaged or swollen pack. Removing the complete battery pack from the tablet is repair work: power off, unplug, and follow the [Tab 3 10.1 battery replacement guide](https://www.ifixit.com/Guide/Samsung%2BGalaxy%2BTab%2B3%2B10.1%2BBattery%2BReplacement/76459) after checking applicability to your exact model. Do not cut, puncture, heat or short cells; use an authorized recycling facility.
 3. For the normal solution use a suitable intact original battery and supported 5 V USB charger. Never apply USB 5 V directly to the battery cell connection. Check battery/charger condition and ventilation.
 4. Fit-check the [3D enclosure](README.md), cable clearance, mounting and strain relief. Bench-test startup and normal operation before wall mounting.
 
-## 3. Observed batteryless prototype (not an approved wiring recipe)
+## 5. ADB – reading live data
 
-Prototype: cells removed; original BMS retained. DC–DC output: B1− / B1+ pair. Wake button: B1− and sixth black wire. Completed wiring photo verification and blue-wire function: pending.
+With USB data cable and debugging enabled:
 
-Separating cells, altering the protection module, installing a wake button and wiring the wall supply require verification of the exact circuit, polarity, temperature sensing, and fault behavior by a competent practitioner. The button may bypass the BMS protection path; continuous bridging or automatic wake is not recommended. These connection points are not universal. A rated supply, independent overcurrent and thermal protection, suitable insulation/enclosure, load and transient testing, fault-safe shutdown and recovery validation are required before the experimental build can be called reproducible.
+```cmd
+adb devices
+adb shell dumpsys battery
+adb shell cat /sys/class/power_supply/battery/uevent
+```
 
-## 4. Battery Guard trial on 2026-12-28
+Level is percent, voltage is mV and temperature is tenths of a degree Celsius. Kernel VOLTAGE_NOW is in µV. A 100% reading alone does not demonstrate adequate power.
 
-The 300-second supervised diagnostic recorded 263 samples. Kernel capacity dropped from 67% to 66% while Android was given a simulated 100% reading. Sampled voltage was 3.954–4.044 V, indicated temperature 30.7–33.0 °C, health Good. Real Android updates were restored on completion. Operation at 0% and long-term stability have not been demonstrated, and sampled voltage cannot rule out brief transient dips. The test also temporarily freezes BatteryService temperature updates, so it is not distributed as an unattended solution.
+## 6. Automatic battery monitoring
+
+[Installation, status and log checks](../tools/experimental/service.md) · [Measurement results](../docs/power-research.md).
+
+The reference reboot succeeded and the automatic service started. Long-term testing is underway.
+
+## 7. Installed system
+
+Startup may require fully disconnecting and restoring external power, then manually powering on. An accessible power switch is recommended; outage recovery remains unverified.
+
+![Installed panel](../docs/images/build/mounted-panel-redacted.webp)

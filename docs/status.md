@@ -1,21 +1,23 @@
 # Projektállapot / Project status
 
-2026-12-28
+## Magyar
 
-| Terület / Area | 🇭🇺 Állapot | 🇬🇧 Status |
-|---|---|---|
-| GT-P5220, LineageOS 14.1 | Referencia működik | Reference operational |
-| Tile Screen / Tessera | 0.30.1 alapú / based on 0.30.1 / 0.4.133 | 0.30.1 alapú / based on 0.30.1 / 0.4.133 |
-| Tile Screen APK | Forráskódra váró kiadás | Release pending modified source |
-| HA mintaprofilok | JSON ellenőrzött; import teszt hiányzik | JSON validated; import test pending |
-| V2.5 keret | Fusion-forrás elérhető; STL-export hiányzik | Fusion source available; STL export pending |
-| V2 keret | Korábbi STL/STEP elérhető | Earlier STL/STEP available |
-| Cellamentes táplálás | Kísérleti; 24/7 stabilitás nem igazolt | Experimental; 24/7 stability unverified |
-| ADB teszt | 300 s, 263 minta, 67→66%, visszaállítás sikeres | 300 s, 263 samples, 67→66%, restoration passed |
-| Hosszú felügyelt próba / Extended supervised trial | 5 óra 7 perc; 61→1%; Android 100%; 151 közölt minta | 5 h 7 min; 61→1%; Android 100%; 151 supplied samples |
-| 0%-os próba / Zero-percent test | 0% nem szerepel a közölt mintákban | 0% not observed in supplied samples |
-| Célzott capacity-próba / Selective capacity probe | 90 s; healthd 1→100%; élő feszültség és hőmérséklet; leválasztás sikeres | 90 s; healthd 1→100%; live voltage and temperature; unmount passed |
-| V2 átállás / V2 handover | 17:05:25: Android 100%, élő 4,008 V / 36,1 °C, tesztmód megszűnt | 17:05:25: Android 100%, live 4.008 V / 36.1 °C, test mode ended |
-| Automatikus indítás / Automatic startup | [Folyamatos telepítő](../tools/experimental/service.hu.md); készülékes bootpróba függőben | [Continuous installer](../tools/experimental/service.md); physical-device boot test pending |
+A Samsung GT-P5220 referenciapanel LineageOS 14.1 alatt működik. A natív panel, a Tessera-kapcsolat és a fali tartó használatban van.
 
-[Hardver / Hardware](../hardware/README.hu.md) · [Mérés / Measurement](power-research.hu.md) · [APK](app-build.md)
+A folyamatos akkumulátorfelügyelet automatikusan elindult a készülék újraindítása után, a kijelzett töltöttség 100%. A hosszú távú üzemi teszt folyamatban van. A korábbi célzott próbák eredményei a [mérési dokumentációban](power-research.hu.md) találhatók.
+
+A tablet indításához szükség lehet a külső tápellátás megszakítására és visszakapcsolására, majd kézi bekapcsolásra. Hozzáférhető tápkapcsoló ajánlott. Az áramszünet utáni működés és a cellamentes táplálás tartós biztonsága még nem igazolt.
+
+**Elérhető:** ellenőrzött JSON minták, V2.5 Fusion-forrás, korábbi V2 STL/STEP, [folyamatos szolgáltatás](../tools/experimental/service.hu.md). A minták importtesztje és a V2.5 STL-export még hátravan. A módosított APK és megfelelő forráskódja nincs közzétéve.
+
+## English
+
+The Samsung GT-P5220 reference panel is operational under LineageOS 14.1. The native panel, Tessera connection and wall enclosure are in use.
+
+Continuous battery monitoring started automatically after reboot, with a displayed charge level of 100%. Long-term testing is underway. Earlier targeted trial results are available in the [measurement documentation](power-research.md).
+
+Starting the tablet may require disconnecting and restoring external power, followed by manual power-on. An accessible power switch is recommended. Power-outage recovery and long-term safety of batteryless operation remain unverified.
+
+**Available:** validated JSON examples, V2.5 Fusion source, earlier V2 STL/STEP and the [continuous service](../tools/experimental/service.md). Layout import testing and V2.5 STL export remain outstanding. The modified APK and its corresponding source are not published.
+
+[Hardver / Hardware](../hardware/README.hu.md) · [APK](app-build.md)

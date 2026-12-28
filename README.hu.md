@@ -46,7 +46,7 @@ A normál megoldás ép akkumulátort és támogatott USB-töltőt használ. A r
 - [Fényképes tápellátási dokumentáció](hardware/power-build.hu.md)
 - [Mérési eredmények](docs/power-research.hu.md)
 - [Folyamatos szolgáltatás](tools/experimental/service.hu.md)
-- [ADB diagnosztika](tools/README.md)
+- [ADB diagnosztika](tools/README.hu.md)
 
 ## 7. Üzemeltetési tapasztalatok
 

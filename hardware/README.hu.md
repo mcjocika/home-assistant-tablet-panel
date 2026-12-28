@@ -22,3 +22,5 @@ A cél a GT-P5220 (243,1 × 176,1 × 8 mm). A V2.5 külső mérete kb. 249,6 × 
 4. Ellenőrizd a tablet, gombok, kamera, csatlakozók, fali rögzítők és USB-kábel hajlítási ráhagyásának helyét. Legyen megfelelő rögzítés, szellőzés és kábel-tehermentesítés. A modell elektronikafészke nem minősített villamos ház.
 
 A V2.5 végleges STL exportját ebben a mentésben nem találtuk meg; a mellékelt szkriptből generálható. Nem nevezzük át a korábbi V2 STL-eket V2.5-re. Az eredeti Fusion forrást itt nem futtattuk újra.
+
+A valódi felszerelés fényképe és a külön akkumulátor nélküli kísérlet: [fényképes tápellátási dokumentáció](power-build.hu.md).

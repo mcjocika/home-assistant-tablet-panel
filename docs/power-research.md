@@ -32,3 +32,5 @@ The modification script, hardware wiring recipe, boot partition backup and real 
 - Supply stability under real load and transients, and safe recovery from a power loss.
 - No silent loss of live sensor readings, no disabled protections, and a dependable rollback when a process is killed.
 - ADB-independent recovery, sustained supervised operation and a documented long-duration test.
+
+**Update (2026-12-28):** owner confirmed prototype connection points and a five-minute Battery Guard trial successfully restored live updates. See the [photo documentation](../hardware/power-build.md). Survival at 0% and long-term operation remain unverified.

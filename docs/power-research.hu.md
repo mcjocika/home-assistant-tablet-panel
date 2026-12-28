@@ -24,7 +24,7 @@ A kernel 3.4.34-lineage-gc918a88. A [konfiguráció](https://github.com/santos10
 
 Egy felügyelt, ideiglenes AC-jelzési próba során az Android külső áramot jelzett anélkül, hogy a többi adatot befagyasztottuk volna. Nem módosította a hardveres töltővezérlőt és nem állította meg a töltésszámlálót. Az ADB rövid időre megszakadt, később helyreállt. A korábbi teljes leállások és a hosszú áramtalanítás szükségessége még nem igazolt okú; a védelmek működése és a tartós stabilitás **nem ellenőrzött**.
 
-Az AC-jelzés módosító szkriptje, az egyedi bekötés, a bootmentés és a valódi otthoni naplók **nem nyilvánosak**, amíg a validálás nem zárult le. Csak olvasó diagnosztikát közlünk.
+Az AC-jelzés módosító szkriptje, a bootmentés és a valódi otthoni naplók **nem nyilvánosak**, amíg a validálás nem zárult le. Csak olvasó diagnosztikát közlünk.
 
 ## További feltételek
 
@@ -32,3 +32,5 @@ Az AC-jelzés módosító szkriptje, az egyedi bekötés, a bootmentés és a va
 - Tápstabilitás valós terhelés és tranziens esetén, biztonságos visszaállás.
 - Élő mérések és védelmek megőrzése, folyamatkieséskor garantált visszaállás.
 - ADB-től független helyreállítás, felügyelt tartós próba és dokumentált hosszú távú teszt.
+
+**Frissítés (2026-12-28):** a tulajdonos megerősítette a prototípus kapcsolási pontjait, és a Battery Guard ötperces próba sikeresen visszaállt. Lásd a [fényképes dokumentációt](../hardware/power-build.hu.md). A 0%-os és tartós működés még nem igazolt.

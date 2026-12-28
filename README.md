@@ -8,6 +8,12 @@ Give an old tablet a second life as a wall-mounted, touch-first Home Assistant c
 
 *Original project concept illustration, not a screenshot or real camera feed.*
 
+![Actual wall-mounted JEDI panel, private camera views redacted](docs/images/build/mounted-panel-redacted.webp)
+
+*Actual reference photo, December 24, 2026; private camera views and household details removed.*
+
+**New:** [LineageOS installation](docs/firmware.md) · [JEDI APK details](docs/app-build.md) · [Photo build and power topology](hardware/power-build.md)
+
 ## Reference installation
 
 | Component | Reference configuration |
@@ -35,7 +41,7 @@ The reference panel runs a native client. The design prioritizes large controls,
 
 - **Working on the reference installation:** native panel and wall mounting, Tile Screen/Tessera pairing.
 - **Provided now:** bilingual documentation, example layouts, CAD scripts, historical printable STL/STEP archive, original design illustrations and read-only diagnostics.
-- **Not yet included:** the exact custom APK and its corresponding modified source (private development workstation currently unavailable). Stock upstream does not necessarily match the visual customization.
+- **Not yet included:** public distribution of the supplied custom APK pending its exact corresponding modified source (private development workstation currently unavailable). Stock upstream does not necessarily match the visual customization.
 - **Experimental:** batteryless power conversion and AC-state reporting. Not validated for unattended 24/7 service. Do not copy it as an installation recipe.
 
 See [status and roadmap](docs/status.md) and [power research](docs/power-research.md).

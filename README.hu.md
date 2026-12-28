@@ -8,6 +8,12 @@ Adj új életet egy régi tabletnek: teljes képernyős, érintésre optimalizá
 
 *A projekt eredeti grafikai koncepciója, nem képernyőfotó vagy valódi kameraélőkép.*
 
+![Valódi felszerelt JEDI panel, privát kameraképek kitakarva](docs/images/build/mounted-panel-redacted.webp)
+
+*2026. december 24-i valódi referenciafotó; a kameraképektől és otthoni személyes részletektől megtisztítva.*
+
+**Új:** [LineageOS telepítés](docs/firmware.hu.md) · [JEDI APK adatai](docs/app-build.md) · [Fényképes tápellátási dokumentáció](hardware/power-build.hu.md)
+
 ## Referenciarendszer
 
 | Elem | Referenciakonfiguráció |
@@ -35,7 +41,7 @@ A referenciapanel natív klienssel működik. A nagy kezelőgombok mellett kamer
 
 - **A referenciaeszközön működik:** natív panel, Tessera kapcsolat és felszerelt fali tartó.
 - **Elérhető:** kétnyelvű dokumentáció, mintaprofilok, CAD források, korábbi nyomtatható STL/STEP csomag, eredeti illusztrációk és csak olvasó diagnosztikai eszközök.
-- **Még nincs itt:** a pontos módosított JEDI APK és annak megfelelő forráskódja (a fejlesztői gép jelenleg offline). Az upstream app kinézete eltérhet.
+- **Még nincs itt:** az átadott módosított JEDI APK nyilvános kiadása és annak megfelelő forráskódja (a fejlesztői gép jelenleg offline). Az upstream app kinézete eltérhet.
 - **Kísérleti:** akkumulátor nélküli táplálás és AC-állapotjelzés. Felügyelet nélküli 24/7 üzemre nincs igazolva, nem telepítési útmutató.
 
 [Részletes állapot](docs/status.md) · [Tápellátási kutatás](docs/power-research.hu.md)

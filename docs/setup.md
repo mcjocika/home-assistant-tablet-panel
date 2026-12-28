@@ -6,7 +6,9 @@
 
 Start with an operational device and a safe, supported power arrangement. Back up your personal data and verify the exact model and CPU architecture. The reference GT-P5220 is x86, not ARM. Android 7.1 is obsolete: keep the tablet on a trusted network, avoid exposing it directly to the internet, and do not use it to store sensitive accounts.
 
-On the reference device, LineageOS 14.1 runs on the GT-P5220. We do not provide a ROM or flashing instructions: installation and recovery are device-specific. A different tablet or LineageOS build may require a different APK, and newer upstream versions have not been tested with this exact device.
+On the reference device, LineageOS 14.1 runs on the GT-P5220. We link the original ROM and describe a model-specific community recovery procedure; we do not mirror firmware or claim a verified clean install. A different tablet or LineageOS build may require a different APK, and newer upstream versions have not been tested with this exact device.
+
+See the [model-specific LineageOS installation guide](firmware.md) for ROM and recovery sources and the operation sequence.
 
 ## 2. Home Assistant and Tessera
 
@@ -41,3 +43,13 @@ Android platform tools: [official download](https://developer.android.com/tools/
 ## 5. Mount and validate
 
 See [hardware enclosure](../hardware/README.md). Check clearances and cable access before wall mounting; make sure the enclosure cannot drop or trap excessive heat. Test the normal power setup and the panel independently before any custom electronics experiment. Batteryless power is an open research item, not an installation prerequisite.
+
+## Home Assistant OS and Android pairing checklist
+
+1. Install Home Assistant OS using the [official installation guide](https://www.home-assistant.io/installation/). The reference uses HA OS, but its exact Core/OS versions were not recorded; no minimum version is claimed. Container/Core alone does not include the Apps store.
+2. In HA, Settings → Apps (older releases: Add-ons) → Install app/Add-on Store → three-dot menu → Repositories: add `https://github.com/MaxGramser/homeassistant_espscreen`. Install and start Tessera Screen Manager; enable start on boot and sidebar visibility. Reference Tessera 0.4.133; newer versions may differ.
+3. Install a trusted compatible Tile Screen APK using `adb install -r TileScreen.apk` over USB or the Android package installer. The supplied modified JEDI APK details and publication gate are [here](app-build.md). Open the app and join the same trusted local network as HA. Press Home and select Tile Screen as launcher only after checking how to return to the original launcher.
+4. Settings → Devices and services → ESPHome: add the discovered tablet and enable its option to perform Home Assistant actions. The separate ESPHome Device Builder app is optional. If discovery fails, verify LAN reachability and consult the [Tile Screen documentation](https://github.com/tek79/tilescreen).
+5. Open Tessera from the sidebar, select the screen, configure pages, save and test entity actions. Make a backup before importing example layouts.
+
+See [actual build photographs and reference power topology](../hardware/power-build.md).

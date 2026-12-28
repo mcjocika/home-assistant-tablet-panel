@@ -22,3 +22,5 @@ The target tablet is GT-P5220 (243.1 × 176.1 × 8 mm). V2.5 design envelope app
 4. Verify tablet, button, camera, ports, wall fasteners and USB bend allowance with a physical test piece. Choose suitable fastening, enclosure materials, ventilation and cable strain relief. Keep power equipment independently safe and accessible. The electronics reference cavity is not an approved electrical enclosure.
 
 No V2.5 STL was recovered in the current export. It can be generated with the script; we do not relabel old STL files as V2.5. The latest source is authentic to the project archive, but has not been re-run here in Fusion.
+
+See the actual installed panel and separate experimental power build in the [photo documentation](power-build.md).

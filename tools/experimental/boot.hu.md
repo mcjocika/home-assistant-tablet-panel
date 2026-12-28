@@ -1,6 +1,6 @@
 # Battery Guard – automatikus indítás
 
-[English](boot.md) · [ADB eszközök](../README.md)
+[English](boot.md) · [ADB eszközök](../README.md) · [Folyamatos üzemű változat](service.hu.md)
 
 A GT-P5220 LineageOS 14.1 referencia támogatja a `/data/local/userinit.sh` futtatását. A telepítő a V2 célzott töltöttség-felülbírálására épül. A feszültség, hőmérséklet, health, present és töltőállapot élő adat marad. A 10 órás felügyelt rendszerindítási próba külön watchdogot és hibánál visszaállítást használ. A futó V2-t a telepítő nem módosítja. Készülékes újraindítási teszt: függőben.
 

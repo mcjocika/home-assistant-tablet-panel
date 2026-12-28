@@ -88,7 +88,7 @@ A [V2 felügyelt próba](experimental/README.md#magyar) csak a töltöttség olv
 
 ### Automatikus indítás
 
-A [boot-telepítő útmutatója](experimental/boot.hu.md) tartalmazza a letöltési, telepítési és ellenőrzési parancsokat. Az első automatikus próba 10 órás.
+A [folyamatos üzemű szolgáltatás útmutatója](experimental/service.hu.md) tartalmazza a telepítési, újraindítási és ellenőrzési parancsokat. A [10 órás indítási próba](experimental/boot.hu.md) külön elérhető.
 
 ## English
 
@@ -176,4 +176,4 @@ The [supervised V2 trial](experimental/README.md#english) changes only the repor
 
 ### Automatic startup
 
-The [boot installer guide](experimental/boot.md) contains download, installation and verification commands. The first automatic trial lasts ten hours.
+The [continuous service guide](experimental/service.md) contains installation, reboot and status commands. The [ten-hour boot trial](experimental/boot.md) remains available separately.

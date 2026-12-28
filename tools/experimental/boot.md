@@ -1,6 +1,6 @@
 # Battery Guard – automatic startup
 
-[Magyar](boot.hu.md) · [ADB tools](../README.md)
+[Magyar](boot.hu.md) · [ADB tools](../README.md) · [Continuous service version](service.md)
 
 The reference GT-P5220 with LineageOS 14.1 supports executing `/data/local/userinit.sh`. The installer builds on V2 selective capacity override. Voltage, temperature, health, present and charger state remain live. The ten-hour supervised boot trial uses a separate watchdog and restoration on faults. The installer does not change a running V2 trial. Physical-device reboot test: pending.
 

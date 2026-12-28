@@ -35,7 +35,7 @@ Repurpose an old Android tablet as a native, touch-operated Home Assistant wall 
 | [Állapot — Linux/macOS](tools/panel-status.sh) | Battery status — shell |
 | [Akkumulátor-napló — Windows](tools/collect-battery.ps1) | Battery logger — PowerShell |
 | [Célzott V2 próba / Selective V2 trial](tools/experimental/README.md) | Felügyelt kísérleti eszköz / Supervised experimental tool |
-| [Automatikus indítás](tools/experimental/boot.hu.md) / [Automatic startup](tools/experimental/boot.md) | Battery Guard boot telepítő / boot installer |
+| [Automatikus indítás](tools/experimental/service.hu.md) / [Automatic startup](tools/experimental/service.md) | Battery Guard boot telepítő / boot installer |
 | [Akkumulátor-napló — Linux/macOS](tools/collect-battery.sh) | Battery logger — shell |
 
 ## Referenciakonfiguráció / Reference configuration

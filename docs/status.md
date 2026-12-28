@@ -16,6 +16,6 @@
 | 0%-os próba / Zero-percent test | 0% nem szerepel a közölt mintákban | 0% not observed in supplied samples |
 | Célzott capacity-próba / Selective capacity probe | 90 s; healthd 1→100%; élő feszültség és hőmérséklet; leválasztás sikeres | 90 s; healthd 1→100%; live voltage and temperature; unmount passed |
 | V2 átállás / V2 handover | 17:05:25: Android 100%, élő 4,008 V / 36,1 °C, tesztmód megszűnt | 17:05:25: Android 100%, live 4.008 V / 36.1 °C, test mode ended |
-| Automatikus indítás / Automatic startup | [Telepítő elérhető](../tools/experimental/boot.hu.md); készülékes bootpróba függőben | [Installer available](../tools/experimental/boot.md); physical-device boot test pending |
+| Automatikus indítás / Automatic startup | [Folyamatos telepítő](../tools/experimental/service.hu.md); készülékes bootpróba függőben | [Continuous installer](../tools/experimental/service.md); physical-device boot test pending |
 
 [Hardver / Hardware](../hardware/README.hu.md) · [Mérés / Measurement](power-research.hu.md) · [APK](app-build.md)

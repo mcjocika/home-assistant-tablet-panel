@@ -42,6 +42,12 @@ Final status: 16:27:32, 1%, 4.015 V, 36.2 °C; Battery Guard running. Android's 
 
 LineageOS 14.1 BatteryService test mode suspends all live BatteryService updates when the level is overridden. This version's source does not expose separate temperature, voltage or health setters through that shell interface. V0.3 is a supervised, time-limited diagnostic, not a permanent 24/7 service. Long-term operation requires a targeted correction of the false charge estimate, with live safety telemetry, restoration of normal Android behavior on faults and validation of independent hardware protection.
 
+## Selective capacity probe
+
+A temporary bind mount over `/sys/class/power_supply/battery/capacity` passed a 90-second supervised probe. Healthd reported 1% in the first four supplied status samples and 100% in the following fourteen. At 100%, voltage was 4.023–4.031 V and temperature 35.6–35.8 °C; values continued updating, health=2 (Good), present=1 and AC/USB/wireless=0. Unmount succeeded; the previous BatteryService test mode remained active throughout.
+
+LineageOS `healthd` [source](https://github.com/LineageOS/android_system_core/blob/cm-14.1/healthd/BatteryMonitor.cpp) reads charge level and safety telemetry separately. The `90userinit` script supports automatically executing `/data/local/userinit.sh`; permanent installation and automatic restart are not validated. The [supervised selective trial](../tools/experimental/README.md) is experimental.
+
 ## Functional layers
 
 - [MAX17050 kernel driver](https://github.com/santos10-dev/android_kernel_samsung_santos10/blob/c918a88/drivers/battery/max17050_fuelgauge.c): hardware fuel-gauge calculations.
@@ -50,4 +56,4 @@ LineageOS 14.1 BatteryService test mode suspends all live BatteryService updates
 
 ## Commissioning requirements
 
-The batteryless prototype is not a certified 24/7 supply. Long-term service requires independent overcurrent and thermal protection, transient and fault testing, safe shutdown and recovery. Public [ADB tools](../tools/README.md) are read-only.
+The batteryless prototype is not a certified 24/7 supply. Long-term service requires independent overcurrent and thermal protection, transient and fault testing, safe shutdown and recovery. Public [ADB loggers](../tools/README.md) are read-only; the selective experimental trial is separate.

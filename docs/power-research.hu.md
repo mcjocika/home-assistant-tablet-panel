@@ -42,6 +42,12 @@ Az utolsó státusz: 16:27:32, 1%, 4,015 V, 36,2 °C; Battery Guard futott. Az A
 
 A LineageOS 14.1 BatteryService tesztmódjában a töltöttség felülbírálása az összes élő BatteryService-adat frissítését felfüggeszti. A verzió forráskódjában a hőmérséklet, feszültség és health külön nem állítható be ezzel a shell felülettel. A V0.3 felügyelt, időkorlátos diagnosztikai eszköz, nem telepíthető állandó 24/7 szolgáltatásként. A tartós megoldás követelménye a téves töltöttségbecslés célzott kezelése, élő védelmi adatokkal, hibánál normál Android-működésre visszatéréssel, valamint a független hardvervédelmek igazolásával.
 
+## Célzott capacity-próba
+
+A `/sys/class/power_supply/battery/capacity` fájl ideiglenes bind mountja 90 másodperces felügyelt próbában sikeres. A healthd a közölt 18 státuszmintából az első négyben 1%-ot, a következő tizennégyben 100%-ot jelzett. A 100%-os mintákban a feszültség 4,023–4,031 V, a hőmérséklet 35,6–35,8 °C; az értékek frissültek, health=2 (Good), present=1, AC/USB/wireless=0. A próba leválasztása sikeres, a korábbi BatteryService tesztmód közben aktív maradt.
+
+A LineageOS `healthd` [forráskódja](https://github.com/LineageOS/android_system_core/blob/cm-14.1/healthd/BatteryMonitor.cpp) külön olvassa a töltöttség- és védelmi adatokat. A `90userinit` script a `/data/local/userinit.sh` automatikus futtatását támogatja; tartós telepítés és automatikus újraindítás nem igazolt. A [felügyelt célzott próba](../tools/experimental/README.md) kísérleti.
+
 ## Működési rétegek
 
 - [MAX17050 kernelmeghajtó](https://github.com/santos10-dev/android_kernel_samsung_santos10/blob/c918a88/drivers/battery/max17050_fuelgauge.c): hardveres töltöttségszámítás.
@@ -50,4 +56,4 @@ A LineageOS 14.1 BatteryService tesztmódjában a töltöttség felülbírálás
 
 ## Üzembe helyezési feltételek
 
-A cellamentes prototípus nem minősített 24/7 táplálás. Tartós használathoz független túláram- és hővédelem, tranziens- és hibavizsgálat, biztonságos leállítás és helyreállítás szükséges. A nyilvános [ADB eszközök](../tools/README.md) csak olvasási műveleteket végeznek.
+A cellamentes prototípus nem minősített 24/7 táplálás. Tartós használathoz független túláram- és hővédelem, tranziens- és hibavizsgálat, biztonságos leállítás és helyreállítás szükséges. A nyilvános [ADB naplózók](../tools/README.md) csak olvasási műveleteket végeznek; a célzott kísérleti teszt elkülönített eszköz.

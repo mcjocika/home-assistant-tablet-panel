@@ -14,6 +14,7 @@
 | ADB teszt | 300 s, 263 minta, 67→66%, visszaállítás sikeres | 300 s, 263 samples, 67→66%, restoration passed |
 | Hosszú felügyelt próba / Extended supervised trial | 5 óra 7 perc; 61→1%; Android 100%; 151 közölt minta | 5 h 7 min; 61→1%; Android 100%; 151 supplied samples |
 | 0%-os próba / Zero-percent test | 0% nem szerepel a közölt mintákban | 0% not observed in supplied samples |
-| Automatikus indítás / Automatic startup | Tartós felülbírálás nem kiadott; élő védelmi telemetria szükséges | Permanent override unreleased; live safety telemetry required |
+| Célzott capacity-próba / Selective capacity probe | 90 s; healthd 1→100%; élő feszültség és hőmérséklet; leválasztás sikeres | 90 s; healthd 1→100%; live voltage and temperature; unmount passed |
+| Automatikus indítás / Automatic startup | userinit támogatott; tartós felülbírálás nincs validálva | userinit supported; permanent override not validated |
 
 [Hardver / Hardware](../hardware/README.hu.md) · [Mérés / Measurement](power-research.hu.md) · [APK](app-build.md)

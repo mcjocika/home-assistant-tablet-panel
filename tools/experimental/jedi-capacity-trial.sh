@@ -2,10 +2,11 @@
 # JEDI selective capacity trial / célzott töltöttségvizsgálat
 # Supervised, two-hour limit. No BatteryService reset, no boot installation.
 # Felügyelt, kétórás próba. Nincs BatteryService-reset vagy bootmódosítás.
-BASE=/data/local/tmp/jedi_capacity_trial
+BASE=/data/local/tmp/jedi_capacity_trial_v2
 SYS=/sys/class/power_supply/battery
 CAP=$SYS/capacity
-RAW=$BASE/raw
+RAW=/sys/class/power_supply/sec-fuelgauge/capacity
+RAW_SOC=$SYS/batt_read_raw_soc
 VALUE=$BASE/value
 LOG=$BASE/trial.log
 LIMIT=7200
@@ -22,8 +23,10 @@ mounted() {
 }
 telemetry() {
     voltage=$(cat "$SYS/voltage_now") && temperature=$(cat "$SYS/temp") &&
-    health=$(cat "$SYS/health") && present=$(cat "$SYS/present") || return 1
-    num "$voltage" && num "$temperature" &&
+    health=$(cat "$SYS/health") && present=$(cat "$SYS/present") &&
+    original=$(cat "$RAW") && raw_soc=$(cat "$RAW_SOC") || return 1
+    num "$voltage" && num "$temperature" && num "$original" && num "$raw_soc" &&
+    [ "$original" -le 100 ] && [ "$raw_soc" -le 10000 ] &&
     [ "$voltage" -ge 3950000 ] && [ "$voltage" -le 4120000 ] &&
     [ "$temperature" -ge 150 ] && [ "$temperature" -le 400 ] &&
     [ "$health" = Good ] && [ "$present" = 1 ]
@@ -33,12 +36,8 @@ cleanup_mounts() {
     if [ -f "$BASE/armed" ] && mounted "$REALCAP"; then
         umount "$CAP" || { mounted "$REALCAP" && return 1; }
     fi
-    if [ -f "$BASE/rawarmed" ] && mounted "$RAW"; then
-        umount "$RAW" || { mounted "$RAW" && return 1; }
-    fi
     [ ! -f "$BASE/armed" ] || ! mounted "$REALCAP" || return 1
-    [ ! -f "$BASE/rawarmed" ] || ! mounted "$RAW" || return 1
-    rm -f "$BASE/armed" "$BASE/rawarmed" "$BASE/active"
+    rm -f "$BASE/armed" "$BASE/active"
     return 0
 }
 [ "$(id -u)" = 0 ] || { say 'ROOT_REQUIRED'; exit 2; }
@@ -48,7 +47,8 @@ REALCAP=$(readlink -f "$CAP") || exit 2
 case "${1:-}" in
 status)
     say 'KERNEL / SYSFS'
-    if mounted "$RAW"; then printf 'original_capacity='; cat "$RAW"; fi
+    printf 'fuelgauge_capacity='; cat "$RAW"
+    printf 'fuelgauge_raw_soc='; cat "$RAW_SOC"
     for p in capacity voltage_now temp health present; do printf '%s=' "$p"; cat "$SYS/$p"; done
     say 'HEALTHD'; dumpsys batteryproperties
     say 'BATTERYSERVICE'; dumpsys battery
@@ -81,7 +81,7 @@ stop)
     : > "$BASE/stop" || exit 1
     i=0
     while [ "$i" -lt 12 ] && [ ! -f "$BASE/done" ]; do sleep 1; i=$((i+1)); done
-    if [ -f "$BASE/done" ] && ! mounted "$REALCAP" && ! mounted "$RAW"; then
+    if [ -f "$BASE/done" ] && ! mounted "$REALCAP"; then
         say 'RESTORED'; exit 0
     fi
     say 'RESTORATION_NOT_VERIFIED; inspect status'; exit 1;;
@@ -132,7 +132,6 @@ trap 'exit 1' INT TERM HUP
 mounted "$REALCAP" && exit 2
 telemetry || exit 2
 [ ! -f "$BASE/stop" ] || exit 2
-: > "$RAW" || exit 2
 printf '100\n' > "$VALUE" || exit 2
 chmod 644 "$VALUE" || exit 2
 start=$(now) && num "$start" || exit 2
@@ -146,26 +145,22 @@ i=0
 while [ ! -s "$BASE/watchdog" ] && [ "$i" -lt 4 ]; do sleep 1; i=$((i+1)); done
 wd=$(cat "$BASE/watchdog" 2>/dev/null); num "$wd" && kill -0 "$wd" 2>/dev/null || exit 2
 [ ! -f "$BASE/stop" ] && telemetry || exit 2
-: > "$BASE/rawarmed" || exit 2
-mount -o bind "$CAP" "$RAW" || exit 2
-mounted "$RAW" || exit 2
-original=$(cat "$RAW") && num "$original" && [ "$original" -le 100 ] || exit 2
 [ ! -f "$BASE/stop" ] && telemetry || exit 2
 : > "$BASE/armed" || exit 2
 mount -o bind "$VALUE" "$CAP" || exit 2
 mounted "$REALCAP" && [ "$(cat "$CAP")" = 100 ] || exit 2
 [ ! -f "$BASE/stop" ] || exit 2
 : > "$BASE/active" || exit 2
-say "START original_capacity=$original selective_capacity=100 max_seconds=$LIMIT"
+say "START fuelgauge_capacity=$original raw_soc=$raw_soc selective_capacity=100 max_seconds=$LIMIT"
 last=-1
 while [ ! -f "$BASE/stop" ]; do
     tick=$(now) && num "$tick" || break
     [ "$tick" -ge "$start" ] && [ $((tick-start)) -lt "$LIMIT" ] || break
-    kill -0 "$wd" 2>/dev/null && telemetry && mounted "$RAW" && mounted "$REALCAP" || break
-    original=$(cat "$RAW") && num "$original" && [ "$original" -le 100 ] && [ "$(cat "$CAP")" = 100 ] || break
+    kill -0 "$wd" 2>/dev/null && telemetry && mounted "$REALCAP" || break
+    [ "$(cat "$CAP")" = 100 ] || break
     printf '%s\n' "$tick" > "$BASE/beat.tmp" && mv "$BASE/beat.tmp" "$BASE/beat" || break
     if [ "$last" -lt 0 ] || [ $((tick-last)) -ge 15 ]; then
-        say "raw_capacity=$original capacity=100 voltage_uv=$voltage temp_tenths_c=$temperature health=$health"
+        say "fuelgauge_capacity=$original raw_soc=$raw_soc capacity=100 voltage_uv=$voltage temp_tenths_c=$temperature health=$health"
         last=$tick
     fi
     sleep 1

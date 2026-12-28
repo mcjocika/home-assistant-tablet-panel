@@ -48,6 +48,8 @@ A `/sys/class/power_supply/battery/capacity` fájl ideiglenes bind mountja 90 m�
 
 A LineageOS `healthd` [forráskódja](https://github.com/LineageOS/android_system_core/blob/cm-14.1/healthd/BatteryMonitor.cpp) külön olvassa a töltöttség- és védelmi adatokat. A `90userinit` script a `/data/local/userinit.sh` automatikus futtatását támogatja; tartós telepítés és automatikus újraindítás nem igazolt. A [felügyelt célzott próba](../tools/experimental/README.md) kísérleti.
 
+Az összetett próba 16:58:34-kor aktív volt: healthd 100%, 4,021 V, 35,9 °C; BatteryService tesztmód még aktív. Az eredetinek szánt bind-mount alias 100%-ot mutatott, a külön fuel gauge 1%-ot, a raw SOC 129-et. A V2 közvetlenül a független fuel gauge fájlokat olvassa. Az átállás még nem igazolt.
+
 ## Működési rétegek
 
 - [MAX17050 kernelmeghajtó](https://github.com/santos10-dev/android_kernel_samsung_santos10/blob/c918a88/drivers/battery/max17050_fuelgauge.c): hardveres töltöttségszámítás.

@@ -48,6 +48,8 @@ A temporary bind mount over `/sys/class/power_supply/battery/capacity` passed a 
 
 LineageOS `healthd` [source](https://github.com/LineageOS/android_system_core/blob/cm-14.1/healthd/BatteryMonitor.cpp) reads charge level and safety telemetry separately. The `90userinit` script supports automatically executing `/data/local/userinit.sh`; permanent installation and automatic restart are not validated. The [supervised selective trial](../tools/experimental/README.md) is experimental.
 
+The combined trial was active at 16:58:34: healthd 100%, 4.021 V, 35.9 °C; BatteryService test mode still active. The attempted original-capacity bind alias showed 100%, while the independent fuel gauge reported 1% and raw SOC 129. V2 reads the independent fuel gauge files directly. The handover is not yet validated.
+
 ## Functional layers
 
 - [MAX17050 kernel driver](https://github.com/santos10-dev/android_kernel_samsung_santos10/blob/c918a88/drivers/battery/max17050_fuelgauge.c): hardware fuel-gauge calculations.

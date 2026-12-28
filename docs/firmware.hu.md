@@ -1,6 +1,6 @@
 # LineageOS 14.1 telepítése — GT-P5220 (LTE)
 
-[English](firmware.md) · [Teljes telepítési sorrend](setup.hu.md)
+[🇬🇧 English](firmware.md) · [Főoldal](../README.hu.md) · [Teljes telepítési sorrend](setup.hu.md)
 
 ## 0. Azonosítás és mentés
 
@@ -10,13 +10,11 @@ A firmware-frissítést **ép gyári akkumulátorral és stabil gyári táplál�
 
 ## 1. Fájlok
 
-| Név | Eredeti oldal / ellenőrzés |
-|---|---|
-| `lineage-14.1-20170406-UNOFFICIAL-santos10lte.zip` | [nels83, Android File Host](https://androidfilehost.com/?fid=529152257862717580), közzétett MD5 `2b81e84d299af83ee150d46a7307763f` |
-| `twrp-3.0.2-0-santos10lte.tar.md5` | [nels83, Odin-formátum](https://androidfilehost.com/?fid=24591000424946074), MD5 `79619b87eb91287a1b26268fa700b25d` |
-| TWRP alternatív formátum | [ZIP meglévő recoveryhez](https://androidfilehost.com/?fid=24591000424946077), [IMG Heimdallhoz](https://androidfilehost.com/?fid=24591000424946075) — ne cseréld fel a formátumokat |
-| ADB | [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools) |
-| Windows USB-driver és Odin | Megbízható, ellenőrizhető forrásból, a készülékhez megfelelő verzió. Ismeretlen, módosított Odin-telepítőt ne használj. |
+- **`lineage-14.1-20170406-UNOFFICIAL-santos10lte.zip`:** [nels83, Android File Host](https://androidfilehost.com/?fid=529152257862717580), közzétett MD5 `2b81e84d299af83ee150d46a7307763f`
+- **`twrp-3.0.2-0-santos10lte.tar.md5`:** [nels83, Odin-formátum](https://androidfilehost.com/?fid=24591000424946074), MD5 `79619b87eb91287a1b26268fa700b25d`
+- **TWRP alternatív formátum:** [ZIP meglévő recoveryhez](https://androidfilehost.com/?fid=24591000424946077), [IMG Heimdallhoz](https://androidfilehost.com/?fid=24591000424946075) — ne cseréld fel a formátumokat
+- **ADB:** [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools)
+- **Windows USB-illesztőprogram és Odin:** Megbízható, ellenőrizhető forrásból, a készülékhez megfelelő verzió. Ismeretlen, módosított Odin-telepítőt ne használj.
 
 A ROM dátuma megegyezik a referencia kernel 2017. április 6-i dátumával. Bináris egyezés: nem ellenőrzött. Letöltés: eredeti forrás. Az MD5 csak a közzétett fájl véletlen sérülésének ellenőrzésére szolgál, nem hiteles digitális aláírás. Windowsban: `certutil -hashfile lineage-14.1-20170406-UNOFFICIAL-santos10lte.zip MD5`.
 
@@ -28,4 +26,4 @@ A ROM dátuma megegyezik a referencia kernel 2017. április 6-i dátumával. Bin
 4. Install → válaszd a `santos10lte` ROM ZIP-et → erősítsd meg. Sikeres telepítés után Reboot System. Hiba esetén ne erőltesd, térj vissza a mentéshez. Első indulás percekig tarthat. Google-csomag nem szükséges a panelhez; ha külön igény van rá, csak x86 és Android 7.1 kompatibilis legális csomag jöhet szóba.
 5. Ellenőrizd az Android indulását, érintést, Wi-Fi-t, hangot és normál akkumulátorkezelést. Az USB debugging engedélyezése után `adb devices`, `adb shell getprop ro.build.display.id`, `adb shell getprop ro.product.cpu.abi`. A referencia build: `lineage_santos10lte-userdebug 7.1.1 NOF27B 7282b955dd test-keys`.
 
-Forrás: közösségi telepítési dokumentáció. Tiszta telepítési teszt: függőben. [Közösségi ROM/recovery leírás](https://4pda.to/forum/index.php?showtopic=815066) · [Kernel forrás CM14.1](https://github.com/santos10-dev/android_kernel_samsung_santos10/tree/cm-14.1). Ez az eljárás nem a tápellátási kísérlet része. Ha működik a rendszer, folytasd a [Home Assistant telepítéssel](setup.hu.md).
+Forrás: közösségi telepítési dokumentáció. A referencia működik; a leírt teljes újratelepítési eljárást külön még nem ellenőriztük. [Közösségi ROM/recovery leírás](https://4pda.to/forum/index.php?showtopic=815066) · [Kernel forrás CM14.1](https://github.com/santos10-dev/android_kernel_samsung_santos10/tree/cm-14.1). Ez az eljárás nem a tápellátási kísérlet része. Ha működik a rendszer, folytasd a [Home Assistant telepítéssel](setup.hu.md).

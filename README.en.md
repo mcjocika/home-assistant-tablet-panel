@@ -56,7 +56,7 @@ Starting the tablet may require fully disconnecting and restoring external power
 
 ## License and credits
 
-Original scripts, example configurations and CAD in this repository are intended to be released under AGPL-3.0; see [LICENSE](LICENSE.en.md). Upstream Tile Screen and Tessera are separately licensed under AGPL-3.0 and belong to their authors. No upstream APK or modified binary is redistributed here. The project is unaffiliated with Samsung, Home Assistant, ESPHome or Autodesk.
+Original scripts, example configurations and CAD in this repository are released under AGPL-3.0; see the [official license](LICENSE). Upstream Tile Screen and Tessera are separately licensed under AGPL-3.0 and belong to their authors. No upstream APK or modified binary is redistributed here. Publication of the modified APK is deferred until its corresponding source has been checked. The project is unaffiliated with Samsung, Home Assistant, ESPHome or Autodesk.
 
 Contributions, fit reports and reproducible problems are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.en.md) and [SECURITY.md](SECURITY.en.md) before posting logs.
 

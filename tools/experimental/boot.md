@@ -1,15 +1,15 @@
-# Battery Guard – automatic startup
+# Battery Guard – earlier time-limited boot trial
 
-[Magyar](boot.hu.md) · [ADB tools](../README.md) · [Continuous service version](service.md)
+[Magyar](boot.hu.md) · [ADB tools](../README.en.md) · [Continuous service version](service.md)
 
-The reference GT-P5220 with LineageOS 14.1 supports executing `/data/local/userinit.sh`. The installer builds on V2 selective capacity override. Voltage, temperature, health, present and charger state remain live. The ten-hour supervised boot trial uses a separate watchdog and restoration on faults. The installer does not change a running V2 trial. Physical-device reboot test: pending.
+The reference GT-P5220 with LineageOS 14.1 supports executing `/data/local/userinit.sh`. The installer builds on V2 selective capacity override. Voltage, temperature, health, present and charger state remain live. The ten-hour supervised boot trial uses a separate watchdog and restoration on faults. The installer does not change a running V2 trial. A separate reboot test of this earlier package is unverified; reboot of the current continuous service succeeded.
 
-## Download
+## 1. Download
 
 Open the self-contained [installer](panel-install-boot.sh) and select GitHub’s **Download raw file** button.
 
 
-## Installation
+## 2. Installation
 
 Push over ADB:
 
@@ -31,7 +31,7 @@ Verify the installed hook:
 adb shell "su -c 'ls -l /data/local/userinit.sh /data/local/tablet-panel/panel-capacity-boot.sh'"
 ```
 
-## First startup
+## 3. First startup
 
 On the next restart the guard starts via the userinit hook. Restart manually under supervision. If the original charge level reaches 0%, Android may shut down before the startup hook runs.
 
@@ -55,7 +55,7 @@ adb shell dumpsys battery
 
 Expected results: `TRIAL_ACTIVE`, healthd level 100, separate fuel-gauge level, live voltage and temperature, and no `UPDATES STOPPED`.
 
-## Disable
+## 4. Disable
 
 The command below disables the guard and restores original capacity. A low fuel-gauge value may cause the tablet to shut down:
 

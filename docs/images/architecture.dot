@@ -1,0 +1,13 @@
+digraph JEDI {
+  graph [bgcolor="#0f172a", pad=0.25, rankdir=LR, nodesep=0.4, ranksep=0.7, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=13, color="#64748b", fontcolor="#e2e8f0", fillcolor="#1e293b", margin="0.22,0.15"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#38bdf8", fontcolor="#bae6fd", penwidth=1.5];
+  devices [label="Home entities\nOtthoni eszközök\nLights · Cameras · Climate"];
+  ha [label="Home Assistant\nESPHome integration", fillcolor="#153b54",color="#38bdf8"];
+  manager [label="Tessera Screen Manager\nLayout / Elrendezés"];
+  tablet [label="Old Android tablet\nRégi Android tablet\nTile Screen / JEDI",fillcolor="#173d37",color="#2dd4bf"];
+  devices -> ha [dir=both];
+  ha -> manager [dir=both];
+  ha -> tablet [label="Local Wi-Fi / ESPHome",dir=both];
+  manager -> tablet [label="Pages & tiles / Csempék",style=dashed];
+}

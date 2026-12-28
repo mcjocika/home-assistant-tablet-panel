@@ -1,0 +1,782 @@
+{
+  "esp_screens_layout": 2,
+  "sourceGrid": {
+    "columns": 4,
+    "rows": 3
+  },
+  "layout": {
+    "title": "JEDI Home Panel",
+    "homePageId": "86b31e17a1e7dc7a",
+    "pages": [
+      {
+        "id": "86b31e17a1e7dc7a",
+        "navigation": {
+          "excludeFromPagination": false
+        },
+        "tiles": [
+          {
+            "id": "0a2bbc334a6f129a",
+            "content": {
+              "kind": "entity",
+              "entityId": "camera.example_camera_01"
+            },
+            "appearance": {
+              "label": "Kamera 01",
+              "presentation": "wide",
+              "display": "live",
+              "refresh": 5,
+              "fit": "contain",
+              "overlay": "none"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 0,
+              "columns": 2,
+              "rows": 1
+            }
+          },
+          {
+            "id": "5c51c1b67c371462",
+            "content": {
+              "kind": "entity",
+              "entityId": "camera.example_camera_02"
+            },
+            "appearance": {
+              "label": "Kamera 02",
+              "presentation": "wide",
+              "display": "live",
+              "refresh": 5,
+              "fit": "contain",
+              "overlay": "none"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 2,
+              "columns": 2,
+              "rows": 1
+            }
+          },
+          {
+            "id": "0edb1c6a75efc6b2",
+            "content": {
+              "kind": "navigation",
+              "target": {
+                "kind": "page",
+                "pageId": "c9b06768057c6cfe"
+              }
+            },
+            "appearance": {
+              "label": "Világítás",
+              "icon": "lightbulb"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 0,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "f44a7687ae386bcf",
+            "content": {
+              "kind": "entity",
+              "entityId": "weather.example_home"
+            },
+            "appearance": {
+              "label": "",
+              "presentation": "wide",
+              "display": "forecast"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 1,
+              "columns": 2,
+              "rows": 1
+            }
+          },
+          {
+            "id": "d9e46b252b2206a9",
+            "content": {
+              "kind": "entity",
+              "entityId": "media_player.example_tablet"
+            },
+            "appearance": {
+              "label": "",
+              "display": "cover"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 3,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "cbf5fef2d74c540b",
+            "content": {
+              "kind": "builtin",
+              "name": "clock"
+            },
+            "appearance": {
+              "label": "Óra",
+              "presentation": "wide",
+              "display": "dial"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 2,
+              "column": 0,
+              "columns": 2,
+              "rows": 1
+            }
+          },
+          {
+            "id": "8093c97572d6f9c3",
+            "content": {
+              "kind": "entity",
+              "entityId": "climate.example_thermostat"
+            },
+            "appearance": {
+              "label": "",
+              "presentation": "wide"
+            },
+            "interaction": {
+              "controls": "setpoint"
+            },
+            "placement": {
+              "row": 2,
+              "column": 2,
+              "columns": 2,
+              "rows": 1
+            }
+          }
+        ],
+        "topbar": {
+          "title": {
+            "source": "text",
+            "text": "Főoldal"
+          },
+          "leading": [
+            {
+              "id": "c2101cb4656505c2",
+              "kind": "home"
+            }
+          ],
+          "trailing": [
+            {
+              "id": "cf7c8c23b79cc871",
+              "type": "clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": "bbd725d898631d48",
+        "navigation": {
+          "excludeFromPagination": false
+        },
+        "tiles": [
+          {
+            "id": "0ca3d91d38193a18",
+            "content": {
+              "kind": "entity",
+              "entityId": "camera.example_camera_01"
+            },
+            "appearance": {
+              "label": "Kamera 01",
+              "presentation": "wide",
+              "display": "live",
+              "refresh": 5,
+              "fit": "contain"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 0,
+              "columns": 2,
+              "rows": 1
+            }
+          },
+          {
+            "id": "d4216ff9a999dcec",
+            "content": {
+              "kind": "entity",
+              "entityId": "camera.example_camera_02"
+            },
+            "appearance": {
+              "label": "Kamera 02",
+              "presentation": "wide",
+              "display": "live",
+              "refresh": 5,
+              "fit": "contain"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 2,
+              "columns": 2,
+              "rows": 1
+            }
+          },
+          {
+            "id": "5064bf59f0ea16c9",
+            "content": {
+              "kind": "entity",
+              "entityId": "camera.example_camera_03"
+            },
+            "appearance": {
+              "label": "",
+              "presentation": "wide"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 0,
+              "columns": 2,
+              "rows": 1
+            }
+          },
+          {
+            "id": "96ec095a009dcb7f",
+            "content": {
+              "kind": "entity",
+              "entityId": "camera.example_camera_04"
+            },
+            "appearance": {
+              "label": "",
+              "presentation": "wide"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 2,
+              "columns": 2,
+              "rows": 1
+            }
+          },
+          {
+            "id": "59eee867d245f2dd",
+            "content": {
+              "kind": "entity",
+              "entityId": "camera.example_camera_05"
+            },
+            "appearance": {
+              "label": "Kamera 05"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 2,
+              "column": 0,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "4185dfcdb5f65156",
+            "content": {
+              "kind": "entity",
+              "entityId": "camera.example_camera_06"
+            },
+            "appearance": {
+              "label": "Kamera 06"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 2,
+              "column": 1,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "1ba87ae5c230eebb",
+            "content": {
+              "kind": "entity",
+              "entityId": "camera.example_camera_07"
+            },
+            "appearance": {
+              "label": "Kamera 07"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 2,
+              "column": 2,
+              "columns": 1,
+              "rows": 1
+            }
+          }
+        ],
+        "topbar": {
+          "title": {
+            "source": "text",
+            "text": "Kamerák"
+          },
+          "leading": [
+            {
+              "id": "03d810b6c9e2168f",
+              "kind": "home"
+            }
+          ],
+          "trailing": [
+            {
+              "id": "44c3c99b01b70a66",
+              "type": "clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": "c9b06768057c6cfe",
+        "navigation": {
+          "excludeFromPagination": false
+        },
+        "tiles": [
+          {
+            "id": "20436615e5f9c0ba",
+            "content": {
+              "kind": "entity",
+              "entityId": "light.example_light_01"
+            },
+            "appearance": {
+              "label": "Lámpa 01"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 0,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "fabdcea3ed68eee5",
+            "content": {
+              "kind": "entity",
+              "entityId": "switch.example_switch_01"
+            },
+            "appearance": {
+              "label": "Kapcsoló 01"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 1,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "67a5d2baac14dade",
+            "content": {
+              "kind": "entity",
+              "entityId": "light.example_light_02"
+            },
+            "appearance": {
+              "label": "Lámpa 02"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 2,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "1ccf8a1037ca68ae",
+            "content": {
+              "kind": "entity",
+              "entityId": "light.example_light_03"
+            },
+            "appearance": {
+              "label": "Lámpa 03"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 3,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "d7b080e03bf73271",
+            "content": {
+              "kind": "entity",
+              "entityId": "light.example_light_04"
+            },
+            "appearance": {
+              "label": "Lámpa 04"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 0,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "2302d1b3456a76c6",
+            "content": {
+              "kind": "entity",
+              "entityId": "light.example_light_05"
+            },
+            "appearance": {
+              "label": "Lámpa 05"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 1,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "d097c37a0ed32004",
+            "content": {
+              "kind": "entity",
+              "entityId": "light.example_light_06"
+            },
+            "appearance": {
+              "label": "Lámpa 06"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 2,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "9d8f60dfe2cff10e",
+            "content": {
+              "kind": "entity",
+              "entityId": "light.example_light_07"
+            },
+            "appearance": {
+              "label": "Lámpa 07"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 3,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "d691d2e1e9d9b581",
+            "content": {
+              "kind": "entity",
+              "entityId": "light.example_light_08"
+            },
+            "appearance": {
+              "label": "Lámpa 08"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 2,
+              "column": 0,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "f27095b0025126c1",
+            "content": {
+              "kind": "entity",
+              "entityId": "light.example_light_09"
+            },
+            "appearance": {
+              "label": "Lámpa 09"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 2,
+              "column": 1,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "07c8ae70c54f4b2e",
+            "content": {
+              "kind": "entity",
+              "entityId": "switch.example_switch_02"
+            },
+            "appearance": {
+              "label": "Kapcsoló 02"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 2,
+              "column": 2,
+              "columns": 1,
+              "rows": 1
+            }
+          }
+        ],
+        "topbar": {
+          "title": {
+            "source": "text",
+            "text": "Világítás"
+          },
+          "leading": [
+            {
+              "id": "3a0135930a71dc3a",
+              "kind": "home"
+            }
+          ],
+          "trailing": [
+            {
+              "id": "8233ef34317eb641",
+              "type": "clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": "80ba401da5254945",
+        "navigation": {
+          "excludeFromPagination": false
+        },
+        "tiles": [
+          {
+            "id": "eadcf45ef0d232a8",
+            "content": {
+              "kind": "builtin",
+              "name": "energy"
+            },
+            "appearance": {
+              "label": "Energiaáramlás",
+              "presentation": "square"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 0,
+              "columns": 2,
+              "rows": 2
+            }
+          },
+          {
+            "id": "01c856da67541923",
+            "content": {
+              "kind": "entity",
+              "entityId": "sensor.example_sensor_01"
+            },
+            "appearance": {
+              "label": "Érzékelő 01"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 2,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "98fa31ec0125f558",
+            "content": {
+              "kind": "entity",
+              "entityId": "sensor.example_sensor_02"
+            },
+            "appearance": {
+              "label": "Érzékelő 02"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 3,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "ea9afbf017b9b68d",
+            "content": {
+              "kind": "entity",
+              "entityId": "sensor.example_sensor_03"
+            },
+            "appearance": {
+              "label": "Érzékelő 03"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 2,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "8aa81f88d5e7a166",
+            "content": {
+              "kind": "entity",
+              "entityId": "sensor.example_sensor_04"
+            },
+            "appearance": {
+              "label": "Érzékelő 04"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 1,
+              "column": 3,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "ba311e25e4910708",
+            "content": {
+              "kind": "entity",
+              "entityId": "sensor.example_sensor_05"
+            },
+            "appearance": {
+              "label": "Érzékelő 05"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 2,
+              "column": 0,
+              "columns": 1,
+              "rows": 1
+            }
+          },
+          {
+            "id": "dd2866b7d383d5be",
+            "content": {
+              "kind": "entity",
+              "entityId": "climate.example_thermostat"
+            },
+            "appearance": {
+              "label": "Termosztát"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 2,
+              "column": 1,
+              "columns": 1,
+              "rows": 1
+            }
+          }
+        ],
+        "topbar": {
+          "title": {
+            "source": "text",
+            "text": "Energia"
+          },
+          "leading": [
+            {
+              "id": "88028c73e388bf11",
+              "kind": "home"
+            }
+          ],
+          "trailing": [
+            {
+              "id": "593c7d52372cf118",
+              "type": "clock"
+            }
+          ]
+        }
+      },
+      {
+        "id": "190b8ca94a73ed83",
+        "navigation": {
+          "excludeFromPagination": false
+        },
+        "tiles": [
+          {
+            "id": "973127457d323266",
+            "content": {
+              "kind": "entity",
+              "entityId": "input_select.jedi_media_valaszto"
+            },
+            "appearance": {
+              "label": "Zene és rádió – választó",
+              "icon": "playlist-music",
+              "presentation": "square"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 0,
+              "columns": 2,
+              "rows": 2
+            }
+          },
+          {
+            "id": "e5ed00b7e51be390",
+            "content": {
+              "kind": "entity",
+              "entityId": "media_player.jedi_zene"
+            },
+            "appearance": {
+              "label": "Lejátszó",
+              "icon": "music",
+              "presentation": "square"
+            },
+            "interaction": {},
+            "placement": {
+              "row": 0,
+              "column": 2,
+              "columns": 2,
+              "rows": 2
+            }
+          }
+        ],
+        "topbar": {
+          "title": {
+            "source": "text",
+            "text": "Zene és rádió"
+          },
+          "leading": [
+            {
+              "id": "5f99ec3c00703d3b",
+              "kind": "home"
+            }
+          ],
+          "trailing": [
+            {
+              "id": "93cb69026a80402f",
+              "type": "clock"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "editor": {
+    "positions": {
+      "86b31e17a1e7dc7a": {
+        "x": 0,
+        "y": 0
+      },
+      "bbd725d898631d48": {
+        "x": 2,
+        "y": 0
+      },
+      "c9b06768057c6cfe": {
+        "x": 3,
+        "y": 0
+      },
+      "80ba401da5254945": {
+        "x": 1,
+        "y": 2
+      },
+      "190b8ca94a73ed83": {
+        "x": 4,
+        "y": 0
+      }
+    }
+  }
+}

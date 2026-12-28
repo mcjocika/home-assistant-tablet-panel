@@ -1,0 +1,98 @@
+# Sanitized template; replace the example values and validate before enabling.
+# Home Assistant package: /config/packages/jedi_zene.yaml
+# Nem helyettesíti a configuration.yaml vagy scripts.yaml meglévő tartalmát.
+media_player:
+  - platform: universal
+    name: JEDI Zene
+    unique_id: jedi_zene_announce_bridge
+    device_class: speaker
+    children:
+      - media_player.example_tablet
+    browse_media_entity: media_player.example_tablet
+    commands:
+      play_media:
+        action: media_player.play_media
+        target:
+          entity_id: media_player.example_tablet
+        data:
+          media_content_id: "{{ media_content_id }}"
+          media_content_type: "{{ media_content_type }}"
+          announce: true
+      media_stop:
+        action: media_player.media_stop
+        target:
+          entity_id: media_player.example_tablet
+      volume_up:
+        action: media_player.volume_up
+        target:
+          entity_id: media_player.example_tablet
+      volume_down:
+        action: media_player.volume_down
+        target:
+          entity_id: media_player.example_tablet
+      volume_set:
+        action: media_player.volume_set
+        target:
+          entity_id: media_player.example_tablet
+        data:
+          volume_level: "{{ volume_level }}"
+      volume_mute:
+        action: media_player.volume_mute
+        target:
+          entity_id: media_player.example_tablet
+        data:
+          is_volume_muted: "{{ is_volume_muted }}"
+    attributes:
+      volume_level: media_player.example_tablet|volume_level
+      is_volume_muted: media_player.example_tablet|is_volume_muted
+
+script:
+  jedi_zene_halkitas:
+    alias: JEDI Zene – Halkítás
+    icon: mdi:volume-minus
+    mode: queued
+    max: 10
+    sequence:
+      - action: media_player.volume_down
+        target:
+          entity_id: media_player.example_tablet
+  jedi_zene_hangositas:
+    alias: JEDI Zene – Hangosítás
+    icon: mdi:volume-plus
+    mode: queued
+    max: 10
+    sequence:
+      - action: media_player.volume_up
+        target:
+          entity_id: media_player.example_tablet
+  jedi_zene_leallitas:
+    alias: JEDI Zene – Leállítás
+    icon: mdi:stop
+    mode: restart
+    sequence:
+      - action: media_player.media_stop
+        target:
+          entity_id: media_player.example_tablet
+  jedi_zene_nemitas:
+    alias: JEDI Zene – Némítás / vissza
+    icon: mdi:volume-mute
+    mode: queued
+    max: 5
+    sequence:
+      - action: media_player.volume_mute
+        target:
+          entity_id: media_player.example_tablet
+        data:
+          is_volume_muted: "{{ not is_state_attr('media_player.example_tablet', 'is_volume_muted', true) }}"
+  jedi_zene_omv_proba:
+    alias: JEDI Zene – OMV próba
+    icon: mdi:folder-music
+    mode: restart
+    sequence:
+      - action: media_player.play_media
+        target:
+          entity_id: media_player.example_tablet
+        data:
+          media_content_id: 'media-source://dlna_dms/example_dlna_server/EXAMPLE_TRACK'
+          media_content_type: audio/mpeg
+          announce: true

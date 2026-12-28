@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "",
+  "description": {
+    "": "Galaxy Tab 3 GT-P5220 V2.5 \u2013 compact P1S build plate version"
+  },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

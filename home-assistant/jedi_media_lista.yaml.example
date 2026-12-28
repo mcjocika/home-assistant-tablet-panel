@@ -1,0 +1,744 @@
+# Sanitized template; replace the example values and validate before enabling.
+# HA package: /config/packages/jedi_media_lista.yaml
+# V2: közvetlen böngészési válasz, OMV gyorsmenü. A régi lista csomagot helyettesíti.
+# A már működő jedi_zene.yaml maradjon meg.
+input_text:
+  jedi_media_mod:
+    name: JEDI média – belső mod
+    max: 255
+    initial: menu
+  jedi_media_mappa:
+    name: JEDI média – belső mappa
+    max: 255
+    initial: media-source://dlna_dms/example_dlna_server/:1
+  jedi_media_tipus:
+    name: JEDI média – belső tipus
+    max: 255
+    initial: object.container.storageFolder
+  jedi_media_utolso_id:
+    name: JEDI média – belső utolso_id
+    max: 255
+    initial: ''
+  jedi_media_utolso_tipus:
+    name: JEDI média – belső utolso_tipus
+    max: 255
+    initial: ''
+  jedi_media_utolso_mappa:
+    name: JEDI média – belső utolso_mappa
+    max: 255
+    initial: ''
+  jedi_media_utolso_mappa_tipus:
+    name: JEDI média – belső utolso_mappa_tipus
+    max: 255
+    initial: ''
+  jedi_media_utolso_cim:
+    name: JEDI média – belső utolso_cim
+    max: 255
+    initial: ''
+input_number:
+  jedi_media_lap:
+    name: JEDI média – belső lap
+    min: 0
+    max: 100000
+    step: 1
+    initial: 0
+    mode: box
+input_select:
+  jedi_media_valaszto:
+    name: JEDI Zene és rádió
+    icon: mdi:playlist-music
+    options: &id001
+    - — Válassz —
+    - OMV zenetár
+    - Összes zeneszám
+    - Előadók
+    - Albumok
+    - Mappák
+    - Műfajok
+    - Lejátszási listák
+    - Legutóbb hozzáadott
+    - Magyar rádiók
+    - Összes rádió
+    - Vezérlés
+    initial: — Válassz —
+script:
+  jedi_media_lista_frissit:
+    alias: JEDI média – lista frissítése
+    mode: queued
+    sequence:
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ is_state(''input_text.jedi_media_mod'',''menu'') }}'
+        sequence:
+        - action: input_select.set_options
+          target:
+            entity_id: input_select.jedi_media_valaszto
+          data:
+            options: *id001
+        - stop: Főmenü
+      - conditions:
+        - condition: template
+          value_template: '{{ is_state(''input_text.jedi_media_mod'',''controls'') }}'
+        sequence:
+        - action: input_select.set_options
+          target:
+            entity_id: input_select.jedi_media_valaszto
+          data:
+            options:
+            - — Válassz —
+            - Vissza a listához
+            - Főmenü
+            - Előző szám / állomás
+            - Következő szám / állomás
+            - Szünet
+            - Folytatás
+            - Újra lejátszás
+            - Leállítás
+            - Halkítás
+            - Hangosítás
+            - Némítás / vissza
+        - stop: Vezérlés
+    - action: media_player.browse_media
+      target:
+        entity_id: media_player.jedi_zene
+      data:
+        media_content_id: '{{ states(''input_text.jedi_media_mappa'') }}'
+        media_content_type: '{{ states(''input_text.jedi_media_tipus'') }}'
+      response_variable: browse_result
+      continue_on_error: true
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ not (browse_result is defined and browse_result is mapping and ''media_player.jedi_zene'' in
+            browse_result and ''children'' in browse_result[''media_player.jedi_zene'']) }}'
+        sequence:
+        - action: input_select.set_options
+          target:
+            entity_id: input_select.jedi_media_valaszto
+          data:
+            options:
+            - — Válassz —
+            - Főmenü
+            - Vissza
+            - Vezérlés
+            - Frissítés – nincs válasz
+        - stop: A médiatár nem válaszolt
+    - variables:
+        page: '{{ [states(''input_number.jedi_media_lap'') | int(0), [((browse_result[''media_player.jedi_zene''][''children'']
+          | count - 1) // 10),0] | max] | min }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.jedi_media_lap
+      data:
+        value: '{{ page }}'
+    - action: input_select.set_options
+      target:
+        entity_id: input_select.jedi_media_valaszto
+      data:
+        options: |-
+          {% set items = browse_result['media_player.jedi_zene']['children'] %}
+          {% set ns = namespace(out=['— Válassz —','Főmenü','Vissza','Vezérlés']) %}
+          {% if page > 0 %}{% set ns.out = ns.out + ['Előző lap'] %}{% endif %}
+          {% if (page + 1) * 10 < items | count %}{% set ns.out = ns.out + ['Következő lap'] %}{% endif %}
+          {% for item in items[page*10:(page+1)*10] %}
+          {% set idx = page*10 + loop.index0 %}{% set label %}{% set title = (item.title | default('Névtelen', true) | string | replace('\n',' '))[:90] %}{{ '%04d. ' | format(idx + 1) }}{{ '[Mappa] ' if item.can_expand | default(false) else '' }}{{ title }}{% endset %}
+          {% set ns.out = ns.out + [label | trim] %}
+          {% endfor %}
+          {{ ns.out }}
+  jedi_media_szamvaltas:
+    alias: JEDI média – szám/állomás váltása
+    mode: queued
+    sequence:
+    - variables:
+        last: '{{ states(''input_text.jedi_media_utolso_id'') }}'
+        last_folder: '{{ states(''input_text.jedi_media_utolso_mappa'') }}'
+        last_type: '{{ states(''input_text.jedi_media_utolso_mappa_tipus'') }}'
+    - condition: template
+      value_template: '{{ last not in ['''',''unknown'',''unavailable''] and last_folder not in ['''',''unknown'',''unavailable'']
+        }}'
+    - action: media_player.browse_media
+      target:
+        entity_id: media_player.jedi_zene
+      data:
+        media_content_id: '{{ last_folder }}'
+        media_content_type: '{{ last_type }}'
+      response_variable: browse_result
+      continue_on_error: true
+    - condition: template
+      value_template: '{{ browse_result is defined and browse_result is mapping and ''media_player.jedi_zene'' in browse_result
+        and ''children'' in browse_result[''media_player.jedi_zene''] }}'
+    - variables:
+        item: |-
+          {% set playable = browse_result['media_player.jedi_zene']['children'] | selectattr('can_play','defined') | selectattr('can_play','equalto',true) | rejectattr('can_expand','equalto',true) | list %}
+          {% set ids = playable | map(attribute='media_content_id') | list %}
+          {% if last in ids and (ids | count) > 1 %}
+          {{ playable[(ids.index(last) + (direction | int(1))) % (ids | count)] | to_json | from_json }}
+          {% else %}{{ {} }}{% endif %}
+    - condition: template
+      value_template: '{{ item is mapping and ''media_content_id'' in item }}'
+    - variables:
+        media_id: '{{ item.media_content_id | string }}'
+        media_type: '{{ item.media_content_type | default(''audio/mpeg'', true) }}'
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.example_tablet
+      data:
+        media_content_id: '{{ media_id }}'
+        media_content_type: '{{ media_type }}'
+        announce: true
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ media_id | length <= 255 and media_type | length <= 255 }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_utolso_id
+          data:
+            value: '{{ media_id }}'
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_utolso_tipus
+          data:
+            value: '{{ media_type }}'
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_utolso_cim
+          data:
+            value: '{{ (item.title | default(''Névtelen'', true) | string)[:255] }}'
+  jedi_media_valasztas:
+    alias: JEDI média – választás kezelése
+    mode: queued
+    sequence:
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.jedi_media_valaszto
+      data:
+        option: — Válassz —
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''OMV zenetár'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://dlna_dms/example_dlna_server/:1
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: object.container.storageFolder
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Összes zeneszám'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://dlna_dms/example_dlna_server/:1$4
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: object.container.storageFolder
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Előadók'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://dlna_dms/example_dlna_server/:1$6
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: object.container.storageFolder
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Albumok'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://dlna_dms/example_dlna_server/:1$7
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: object.container.storageFolder
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Mappák'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://dlna_dms/example_dlna_server/:1$14
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: object.container.storageFolder
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Műfajok'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://dlna_dms/example_dlna_server/:1$5
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: object.container.storageFolder
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Lejátszási listák'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://dlna_dms/example_dlna_server/:1$F
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: object.container.storageFolder
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Legutóbb hozzáadott'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://dlna_dms/example_dlna_server/:1$FF0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: object.container.storageFolder
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Magyar rádiók'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://radio_browser/country/HU
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: music
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Összes rádió'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mappa
+          data:
+            value: media-source://radio_browser
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_tipus
+          data:
+            value: music
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: 0
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Főmenü'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: menu
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Vezérlés'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: controls
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Vissza a listához'' }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.jedi_media_mod
+          data:
+            value: browse
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Frissítés – nincs válasz'' }}'
+        sequence:
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Előző lap'' }}'
+        sequence:
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: '{{ [states(''input_number.jedi_media_lap'') | int(0)-1,0] | max }}'
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Következő lap'' }}'
+        sequence:
+        - action: input_number.set_value
+          target:
+            entity_id: input_number.jedi_media_lap
+          data:
+            value: '{{ [states(''input_number.jedi_media_lap'') | int(0)+1,100000] | min }}'
+        - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Vissza'' }}'
+        sequence:
+        - variables:
+            parent: |-
+              {% set cur = states('input_text.jedi_media_mappa') %}
+              {% if cur.startswith('media-source://dlna_dms/example_dlna_server/:1$') %}{{ cur.rsplit('$', 1)[0] }}
+              {% elif cur.startswith('media-source://dlna_dms/') %}media-source://dlna_dms/example_dlna_server/:1
+              {% elif cur.startswith('media-source://radio_browser/') and '/' in cur.split('media-source://radio_browser/',1)[1] %}{{ cur.rsplit('/',1)[0] }}
+              {% elif cur.startswith('media-source://radio_browser/') %}media-source://radio_browser
+              {% else %}{{ cur }}{% endif %}
+            current: '{{ states(''input_text.jedi_media_mappa'') }}'
+        - choose:
+          - conditions:
+            - condition: template
+              value_template: '{{ current in [''media-source://dlna_dms/example_dlna_server/:1'',''media-source://radio_browser'']
+                or parent == current }}'
+            sequence:
+            - action: input_text.set_value
+              target:
+                entity_id: input_text.jedi_media_mod
+              data:
+                value: menu
+            - action: script.jedi_media_lista_frissit
+          default:
+          - action: input_text.set_value
+            target:
+              entity_id: input_text.jedi_media_mappa
+            data:
+              value: '{{ parent }}'
+          - action: input_number.set_value
+            target:
+              entity_id: input_number.jedi_media_lap
+            data:
+              value: 0
+          - action: script.jedi_media_lista_frissit
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Előző szám / állomás'' }}'
+        sequence:
+        - action: script.jedi_media_szamvaltas
+          data:
+            direction: -1
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Következő szám / állomás'' }}'
+        sequence:
+        - action: script.jedi_media_szamvaltas
+          data:
+            direction: 1
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Szünet'' }}'
+        sequence:
+        - action: media_player.media_pause
+          target:
+            entity_id: media_player.example_tablet
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Folytatás'' }}'
+        sequence:
+        - action: media_player.media_play
+          target:
+            entity_id: media_player.example_tablet
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Újra lejátszás'' }}'
+        sequence:
+        - condition: template
+          value_template: '{{ states(''input_text.jedi_media_utolso_id'') not in ['''',''unknown'',''unavailable''] }}'
+        - action: media_player.play_media
+          target:
+            entity_id: media_player.example_tablet
+          data:
+            media_content_id: '{{ states(''input_text.jedi_media_utolso_id'') }}'
+            media_content_type: '{{ states(''input_text.jedi_media_utolso_tipus'') }}'
+            announce: true
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Leállítás'' }}'
+        sequence:
+        - action: media_player.media_stop
+          target:
+            entity_id: media_player.example_tablet
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Halkítás'' }}'
+        sequence:
+        - action: media_player.volume_down
+          target:
+            entity_id: media_player.example_tablet
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Hangosítás'' }}'
+        sequence:
+        - action: media_player.volume_up
+          target:
+            entity_id: media_player.example_tablet
+      - conditions:
+        - condition: template
+          value_template: '{{ choice == ''Némítás / vissza'' }}'
+        sequence:
+        - action: media_player.volume_mute
+          target:
+            entity_id: media_player.example_tablet
+          data:
+            is_volume_muted: '{{ not is_state_attr(''media_player.example_tablet'',''is_volume_muted'',true) }}'
+      default:
+      - condition: template
+        value_template: '{{ is_state(''input_text.jedi_media_mod'',''browse'') and choice.split(''.'',1)[0].isdigit() }}'
+      - action: media_player.browse_media
+        target:
+          entity_id: media_player.jedi_zene
+        data:
+          media_content_id: '{{ states(''input_text.jedi_media_mappa'') }}'
+          media_content_type: '{{ states(''input_text.jedi_media_tipus'') }}'
+        response_variable: browse_result
+        continue_on_error: true
+      - condition: template
+        value_template: '{{ browse_result is defined and browse_result is mapping and ''media_player.jedi_zene'' in browse_result
+          and ''children'' in browse_result[''media_player.jedi_zene''] }}'
+      - variables:
+          idx: '{{ choice.split(''.'',1)[0] | int(0) - 1 }}'
+      - condition: template
+        value_template: '{{ idx >= 0 and idx < browse_result[''media_player.jedi_zene''][''children''] | count }}'
+      - variables:
+          item: '{{ browse_result[''media_player.jedi_zene''][''children''][idx] | to_json | from_json }}'
+      - variables:
+          expected: '{% set title = (item.title | default(''Névtelen'', true) | string | replace(''\n'','' ''))[:90] %}{{
+            ''%04d. '' | format(idx + 1) }}{{ ''[Mappa] '' if item.can_expand | default(false) else '''' }}{{ title }}'
+      - choose:
+        - conditions:
+          - condition: template
+            value_template: '{{ choice != expected | trim }}'
+          sequence:
+          - action: script.jedi_media_lista_frissit
+          - stop: A lista időközben változott, válassz újra.
+        - conditions:
+          - condition: template
+            value_template: '{{ item.can_expand | default(false) and item.media_content_id | string | length <= 255 }}'
+          sequence:
+          - action: input_text.set_value
+            target:
+              entity_id: input_text.jedi_media_mappa
+            data:
+              value: '{{ item.media_content_id }}'
+          - action: input_text.set_value
+            target:
+              entity_id: input_text.jedi_media_tipus
+            data:
+              value: '{{ item.media_content_type | default(''music'', true) }}'
+          - action: input_number.set_value
+            target:
+              entity_id: input_number.jedi_media_lap
+            data:
+              value: 0
+          - action: script.jedi_media_lista_frissit
+        - conditions:
+          - condition: template
+            value_template: '{{ item.can_play | default(false) }}'
+          sequence:
+          - variables:
+              media_id: '{{ item.media_content_id | string }}'
+              media_type: '{{ item.media_content_type | default(''audio/mpeg'', true) }}'
+          - action: media_player.play_media
+            target:
+              entity_id: media_player.example_tablet
+            data:
+              media_content_id: '{{ media_id }}'
+              media_content_type: '{{ media_type }}'
+              announce: true
+          - choose:
+            - conditions:
+              - condition: template
+                value_template: '{{ media_id | length <= 255 and media_type | length <= 255 }}'
+              sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.jedi_media_utolso_id
+                data:
+                  value: '{{ media_id }}'
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.jedi_media_utolso_tipus
+                data:
+                  value: '{{ media_type }}'
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.jedi_media_utolso_mappa
+                data:
+                  value: '{{ states(''input_text.jedi_media_mappa'') }}'
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.jedi_media_utolso_mappa_tipus
+                data:
+                  value: '{{ states(''input_text.jedi_media_tipus'') }}'
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.jedi_media_utolso_cim
+                data:
+                  value: '{{ (item.title | default(''Névtelen'', true) | string)[:255] }}'
+        default:
+        - action: script.jedi_media_lista_frissit
+automation:
+- id: jedi_media_dinamikus_valaszto
+  alias: JEDI média – választó kezelése
+  mode: queued
+  max: 8
+  triggers:
+  - trigger: state
+    entity_id: input_select.jedi_media_valaszto
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.to_state is not none and trigger.to_state.state not in [''— Válassz —'',''unknown'',''unavailable'']
+      and trigger.from_state is not none and trigger.to_state.state != trigger.from_state.state }}'
+  actions:
+  - action: script.jedi_media_valasztas
+    data:
+      choice: '{{ trigger.to_state.state }}'

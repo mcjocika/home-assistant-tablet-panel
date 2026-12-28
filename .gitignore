@@ -1,0 +1,7 @@
+*.img
+*.apk
+*.log
+battery-log*.txt
+secrets.yaml
+*.local.*
+__pycache__/

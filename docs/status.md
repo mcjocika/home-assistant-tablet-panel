@@ -5,8 +5,8 @@
 | Terület / Area | 🇭🇺 Állapot | 🇬🇧 Status |
 |---|---|---|
 | GT-P5220, LineageOS 14.1 | Referencia működik | Reference operational |
-| Tile Screen / Tessera | 0.30.1-jedi.2 / 0.4.133 | 0.30.1-jedi.2 / 0.4.133 |
-| JEDI APK | Forráskódra váró kiadás | Release pending modified source |
+| Tile Screen / Tessera | 0.30.1 alapú / based on 0.30.1 / 0.4.133 | 0.30.1 alapú / based on 0.30.1 / 0.4.133 |
+| Tile Screen APK | Forráskódra váró kiadás | Release pending modified source |
 | HA mintaprofilok | JSON ellenőrzött; import teszt hiányzik | JSON validated; import test pending |
 | V2.5 keret | Fusion-forrás elérhető; STL-export hiányzik | Fusion source available; STL export pending |
 | V2 keret | Korábbi STL/STEP elérhető | Earlier STL/STEP available |

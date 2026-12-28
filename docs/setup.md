@@ -14,7 +14,7 @@ See the [model-specific LineageOS installation guide](firmware.md) for ROM and r
 
 1. Install Home Assistant OS using the [official installation guide](https://www.home-assistant.io/installation/). Reference system: HA OS. Minimum Core/OS version: undetermined. Container/Core alone does not include the Apps store.
 2. In HA, Settings → Apps (older releases: Add-ons) → Install app/Add-on Store → three-dot menu → Repositories: add `https://github.com/MaxGramser/homeassistant_espscreen`. Install and start Tessera Screen Manager; enable start on boot and sidebar visibility. Reference Tessera 0.4.133; newer versions may differ.
-3. Install a trusted compatible Tile Screen APK using `adb install -r TileScreen.apk` over USB or the Android package installer. The supplied modified JEDI APK details and publication gate are [here](app-build.md). Open the app and join the same trusted local network as HA. Press Home and select Tile Screen as launcher only after checking how to return to the original launcher.
+3. Install a trusted compatible Tile Screen APK using `adb install -r TileScreen.apk` over USB or the Android package installer. The supplied modified Tile Screen APK details and publication gate are [here](app-build.md). Open the app and join the same trusted local network as HA. Press Home and select Tile Screen as launcher only after checking how to return to the original launcher.
 4. Settings → Devices and services → ESPHome: add the discovered tablet and enable its option to perform Home Assistant actions. The separate ESPHome Device Builder app is optional. If discovery fails, verify LAN reachability and consult the [Tile Screen documentation](https://github.com/tek79/tilescreen).
 5. Open Tessera from the sidebar, select the screen, configure pages, save and test entity actions. Make a backup before importing example layouts.
 
@@ -22,7 +22,7 @@ See the [Tessera documentation](https://github.com/agillis/tessera) and [Tile Sc
 
 ## 3. Layout template
 
-The public layout is derived from the project's v04 example and is not an export of the exact current tablet. In the manager, back up your existing layout before importing [English](../layouts/jedi-example.en.layout.json) or [Hungarian](../layouts/jedi-example.hu.layout.json). Import support depends on Manager version; if it rejects a template, recreate the page structure in the editor instead.
+The public layout is derived from the project's v04 example and is not an export of the exact current tablet. In the manager, back up your existing layout before importing [English](../layouts/panel-example.en.layout.json) or [Hungarian](../layouts/panel-example.hu.layout.json). Import support depends on Manager version; if it rejects a template, recreate the page structure in the editor instead.
 
 Replace every `example_` entity with one from your own Home Assistant instance. The built-in clock and energy tile support depend on your version. The optional selector is a separate media integration and is not a universal provided media browser. Replace it with a normal media player tile if you don't use it.
 

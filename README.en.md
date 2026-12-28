@@ -1,18 +1,14 @@
-# JEDI Home Panel — Home Assistant display for old Android tablets
+# Home Assistant Tablet Panel — Home Assistant display for old Android tablets
 
 [🇭🇺 Magyar leírás](README.hu.md) · [Tartalomjegyzék / Index](README.md) · [Setup](docs/setup.md) · [3D-printed enclosure](hardware/README.md) · [Power research](docs/power-research.md)
 
 Give an old tablet a second life as a wall-mounted, touch-first Home Assistant control panel, without relying on a heavy browser dashboard. This is an independent DIY project, not an official Home Assistant, Tessera or Samsung product.
 
-![JEDI Home Panel graphical concept](docs/images/jedi-panel-concept.png)
-
-*Concept illustration.*
-
-![Actual wall-mounted JEDI panel, private camera views redacted](docs/images/build/mounted-panel-redacted.webp)
+![Actual wall-mounted tablet panel, private camera views redacted](docs/images/build/mounted-panel-redacted.webp)
 
 *Installed reference panel, 2026-12-24.*
 
-**Documentation:** [LineageOS installation](docs/firmware.md) · [JEDI APK details](docs/app-build.md) · [Photo build and power topology](hardware/power-build.md)
+**Documentation:** [LineageOS installation](docs/firmware.md) · [Tile Screen APK details](docs/app-build.md) · [Photo build and power topology](hardware/power-build.md)
 
 ## Reference installation
 
@@ -20,7 +16,7 @@ Give an old tablet a second life as a wall-mounted, touch-first Home Assistant c
 |---|---|
 | Tablet | Samsung Galaxy Tab 3 10.1 LTE, GT-P5220, 1280 × 800 |
 | Android | LineageOS 14.1 (Android 7.1.1), x86 32-bit |
-| Panel client | Tile Screen 0.30.1-jedi.2 (local customization) |
+| Panel client | Based on Tile Screen 0.30.1 (local customization) |
 | Screen manager | Tessera Manager 0.4.133 |
 | Home Assistant | Home Assistant OS with ESPHome integration |
 | Enclosure | Custom two-part wall mount; Fusion 360 source V2.5 and earlier printable V2 files |
@@ -31,7 +27,7 @@ The reference panel runs a native client. The design prioritizes large controls,
 
 1. Read the [setup guide](docs/setup.md). Use a supported battery and the ordinary charger for the initial setup.
 2. Install [Tile Screen](https://github.com/tek79/tilescreen) and [Tessera](https://github.com/agillis/tessera) from their upstream repositories. Choose releases compatible with your device, including x86 if applicable.
-3. Customize the [English](layouts/jedi-example.en.layout.json) or [Hungarian](layouts/jedi-example.hu.layout.json) Tessera example and replace all placeholder entity IDs.
+3. Customize the [English](layouts/panel-example.en.layout.json) or [Hungarian](layouts/panel-example.hu.layout.json) Tessera example and replace all placeholder entity IDs.
 4. Print the [enclosure](hardware/README.md) after checking fit and your slicer's build area. The editable V2.5 source and older V2 STL/STEP archive are distinct revisions.
 5. For troubleshooting, use the [read-only ADB diagnostics](tools/README.md).
 

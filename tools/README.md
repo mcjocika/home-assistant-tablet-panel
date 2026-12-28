@@ -54,16 +54,16 @@ adb shell cat /sys/class/power_supply/sec-fuelgauge/capacity
 adb shell cat /sys/class/power_supply/battery/batt_read_raw_soc
 ```
 
-Az összes fenti akkumulátoradat egyetlen parancsban, Windows CMD-ből ([jedi-status.cmd](jedi-status.cmd)):
+Az összes fenti akkumulátoradat egyetlen parancsban, Windows CMD-ből ([panel-status.cmd](panel-status.cmd)):
 
 ```cmd
-tools\jedi-status.cmd
+tools\panel-status.cmd
 ```
 
-Linux/macOS ([jedi-status.sh](jedi-status.sh)):
+Linux/macOS ([panel-status.sh](panel-status.sh)):
 
 ```sh
-sh tools/jedi-status.sh
+sh tools/panel-status.sh
 ```
 
 ### Időszakos naplózás
@@ -142,16 +142,16 @@ adb shell cat /sys/class/power_supply/sec-fuelgauge/capacity
 adb shell cat /sys/class/power_supply/battery/batt_read_raw_soc
 ```
 
-All battery readings above in one command, Windows CMD ([jedi-status.cmd](jedi-status.cmd)):
+All battery readings above in one command, Windows CMD ([panel-status.cmd](panel-status.cmd)):
 
 ```cmd
-tools\jedi-status.cmd
+tools\panel-status.cmd
 ```
 
-Linux/macOS ([jedi-status.sh](jedi-status.sh)):
+Linux/macOS ([panel-status.sh](panel-status.sh)):
 
 ```sh
-sh tools/jedi-status.sh
+sh tools/panel-status.sh
 ```
 
 ### Periodic logging

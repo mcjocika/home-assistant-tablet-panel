@@ -2,7 +2,7 @@
 
 [English](power-build.md) · [Kutatási eredmények](../docs/power-research.hu.md)
 
-**A normál JEDI telepítéshez nem szükséges az akkumulátor eltávolítása.** A cellák nélküli referencia prototípus időnként teljesen leáll, ezért nem tekinthető igazoltan biztonságos, reprodukálható 24/7 bekötésnek. A gyári BMS megtartása önmagában nem igazolja a védelem működését. Rajz: prototípus-topológia; kivitelezési minősítés: nincs.
+**A normál telepítéshez nem szükséges az akkumulátor eltávolítása.** A cellák nélküli referencia prototípus időnként teljesen leáll, ezért nem tekinthető igazoltan biztonságos, reprodukálható 24/7 bekötésnek. A gyári BMS megtartása önmagában nem igazolja a védelem működését. Rajz: prototípus-topológia; kivitelezési minősítés: nincs.
 
 ![Funkcionális tápellátási rajz](../docs/images/build/power-topology.hu.svg)
 

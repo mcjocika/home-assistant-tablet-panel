@@ -6,24 +6,21 @@ The reference GT-P5220 with LineageOS 14.1 supports executing `/data/local/useri
 
 ## Download
 
-Download the self-contained [installer](jedi-install-boot.sh) in Windows CMD:
+Open the self-contained [installer](panel-install-boot.sh) and select GitHub’s **Download raw file** button.
 
-```cmd
-curl.exe -fL -o jedi-install-boot.sh https://raw.githubusercontent.com/mcjocika/home-assistant-jedi-panel/main/tools/experimental/jedi-install-boot.sh
-```
 
 ## Installation
 
 Push over ADB:
 
 ```cmd
-adb push jedi-install-boot.sh /data/local/tmp/
+adb push panel-install-boot.sh /data/local/tmp/
 ```
 
 Install as root:
 
 ```cmd
-adb shell "su -c 'sh /data/local/tmp/jedi-install-boot.sh'"
+adb shell "su -c 'sh /data/local/tmp/panel-install-boot.sh'"
 ```
 
 Success: `BOOT_INSTALLED_NEXT_RESTART`. An existing userinit file is not overwritten; the installer stops in that case.
@@ -31,7 +28,7 @@ Success: `BOOT_INSTALLED_NEXT_RESTART`. An existing userinit file is not overwri
 Verify the installed hook:
 
 ```cmd
-adb shell "su -c 'ls -l /data/local/userinit.sh /data/local/jedi-panel/jedi-capacity-boot.sh'"
+adb shell "su -c 'ls -l /data/local/userinit.sh /data/local/tablet-panel/panel-capacity-boot.sh'"
 ```
 
 ## First startup
@@ -41,13 +38,13 @@ On the next restart the guard starts via the userinit hook. Restart manually und
 Query status after startup:
 
 ```cmd
-adb shell "su -c 'sh /data/local/jedi-panel/jedi-capacity-boot.sh status'"
+adb shell "su -c 'sh /data/local/tablet-panel/panel-capacity-boot.sh status'"
 ```
 
 Boot log:
 
 ```cmd
-adb shell "su -c 'cat /data/local/jedi-panel/boot-launch.log'"
+adb shell "su -c 'cat /data/local/tablet-panel/boot-launch.log'"
 ```
 
 Live Android data:
@@ -63,13 +60,13 @@ Expected results: `TRIAL_ACTIVE`, healthd level 100, separate fuel-gauge level, 
 The command below disables the guard and restores original capacity. A low fuel-gauge value may cause the tablet to shut down:
 
 ```cmd
-adb shell "su -c 'touch /data/local/jedi-panel/disabled'"
+adb shell "su -c 'touch /data/local/tablet-panel/disabled'"
 ```
 
 Re-enable the installed startup hook for the next reboot:
 
 ```cmd
-adb shell "su -c 'rm -f /data/local/jedi-panel/disabled'"
+adb shell "su -c 'rm -f /data/local/tablet-panel/disabled'"
 ```
 
 The guard does not automatically restart in the same boot cycle after faults or expiry. [Battery research](../../docs/power-research.md) · [Power arrangement](../../hardware/power-build.md).

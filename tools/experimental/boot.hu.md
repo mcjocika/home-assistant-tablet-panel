@@ -6,24 +6,21 @@ A GT-P5220 LineageOS 14.1 referencia támogatja a `/data/local/userinit.sh` futt
 
 ## Letöltés
 
-Windows CMD-ben letölthető az egyfájlos [telepítő](jedi-install-boot.sh):
+Nyisd meg az egyfájlos [telepítőt](panel-install-boot.sh), majd a GitHub **Download raw file** gombjával töltsd le.
 
-```cmd
-curl.exe -fL -o jedi-install-boot.sh https://raw.githubusercontent.com/mcjocika/home-assistant-jedi-panel/main/tools/experimental/jedi-install-boot.sh
-```
 
 ## Telepítés
 
 Feltöltés ADB-n:
 
 ```cmd
-adb push jedi-install-boot.sh /data/local/tmp/
+adb push panel-install-boot.sh /data/local/tmp/
 ```
 
 Telepítés root jogosultsággal:
 
 ```cmd
-adb shell "su -c 'sh /data/local/tmp/jedi-install-boot.sh'"
+adb shell "su -c 'sh /data/local/tmp/panel-install-boot.sh'"
 ```
 
 Sikeres telepítés: `BOOT_INSTALLED_NEXT_RESTART`. A meglévő userinit fájl nincs felülírva; ilyen esetben a telepítő megáll.
@@ -31,7 +28,7 @@ Sikeres telepítés: `BOOT_INSTALLED_NEXT_RESTART`. A meglévő userinit fájl n
 A telepített hook ellenőrzése:
 
 ```cmd
-adb shell "su -c 'ls -l /data/local/userinit.sh /data/local/jedi-panel/jedi-capacity-boot.sh'"
+adb shell "su -c 'ls -l /data/local/userinit.sh /data/local/tablet-panel/panel-capacity-boot.sh'"
 ```
 
 ## Első indítás
@@ -41,13 +38,13 @@ A következő újraindításkor a guard a userinit hookból indul. Az újraindí
 Indítás után állapotlekérdezés:
 
 ```cmd
-adb shell "su -c 'sh /data/local/jedi-panel/jedi-capacity-boot.sh status'"
+adb shell "su -c 'sh /data/local/tablet-panel/panel-capacity-boot.sh status'"
 ```
 
 A rendszerindítás naplója:
 
 ```cmd
-adb shell "su -c 'cat /data/local/jedi-panel/boot-launch.log'"
+adb shell "su -c 'cat /data/local/tablet-panel/boot-launch.log'"
 ```
 
 Android élő adatai:
@@ -63,13 +60,13 @@ A sikeres működés jele: `TRIAL_ACTIVE`, healthd level 100, a fuel gauge kül�
 A következő parancs letiltja a guardot és visszaállítja az eredeti töltöttséget. Alacsony fuel gauge értéknél ez a tablet leállását okozhatja:
 
 ```cmd
-adb shell "su -c 'touch /data/local/jedi-panel/disabled'"
+adb shell "su -c 'touch /data/local/tablet-panel/disabled'"
 ```
 
 A telepített automatikus indítás visszakapcsolása a következő rendszerindításra:
 
 ```cmd
-adb shell "su -c 'rm -f /data/local/jedi-panel/disabled'"
+adb shell "su -c 'rm -f /data/local/tablet-panel/disabled'"
 ```
 
 A guard hibánál vagy időkorlátnál nem indul újra automatikusan ugyanabban a rendszerindítási ciklusban. [Akkumulátorkutatás](../../docs/power-research.hu.md) · [Tápellátás](../../hardware/power-build.hu.md).

@@ -1,10 +1,10 @@
 # Sanitized template; replace the example values and validate before enabling.
-# Home Assistant package: /config/packages/jedi_zene.yaml
+# Home Assistant package: /config/packages/panel_zene.yaml
 # Nem helyettesíti a configuration.yaml vagy scripts.yaml meglévő tartalmát.
 media_player:
   - platform: universal
-    name: JEDI Zene
-    unique_id: jedi_zene_announce_bridge
+    name: Panel Zene
+    unique_id: panel_zene_announce_bridge
     device_class: speaker
     children:
       - media_player.example_tablet
@@ -47,8 +47,8 @@ media_player:
       is_volume_muted: media_player.example_tablet|is_volume_muted
 
 script:
-  jedi_zene_halkitas:
-    alias: JEDI Zene – Halkítás
+  panel_zene_halkitas:
+    alias: Panel Zene – Halkítás
     icon: mdi:volume-minus
     mode: queued
     max: 10
@@ -56,8 +56,8 @@ script:
       - action: media_player.volume_down
         target:
           entity_id: media_player.example_tablet
-  jedi_zene_hangositas:
-    alias: JEDI Zene – Hangosítás
+  panel_zene_hangositas:
+    alias: Panel Zene – Hangosítás
     icon: mdi:volume-plus
     mode: queued
     max: 10
@@ -65,16 +65,16 @@ script:
       - action: media_player.volume_up
         target:
           entity_id: media_player.example_tablet
-  jedi_zene_leallitas:
-    alias: JEDI Zene – Leállítás
+  panel_zene_leallitas:
+    alias: Panel Zene – Leállítás
     icon: mdi:stop
     mode: restart
     sequence:
       - action: media_player.media_stop
         target:
           entity_id: media_player.example_tablet
-  jedi_zene_nemitas:
-    alias: JEDI Zene – Némítás / vissza
+  panel_zene_nemitas:
+    alias: Panel Zene – Némítás / vissza
     icon: mdi:volume-mute
     mode: queued
     max: 5
@@ -84,8 +84,8 @@ script:
           entity_id: media_player.example_tablet
         data:
           is_volume_muted: "{{ not is_state_attr('media_player.example_tablet', 'is_volume_muted', true) }}"
-  jedi_zene_omv_proba:
-    alias: JEDI Zene – OMV próba
+  panel_zene_omv_proba:
+    alias: Panel Zene – OMV próba
     icon: mdi:folder-music
     mode: restart
     sequence:

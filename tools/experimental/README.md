@@ -38,25 +38,25 @@ The separate 90-second bind-mount probe passed on the GT-P5220. The first combin
 A script feltöltése:
 
 ```cmd
-adb push jedi-capacity-trial.sh /data/local/tmp/
+adb push panel-capacity-trial.sh /data/local/tmp/
 ```
 
 A V2 próba indítása:
 
 ```cmd
-adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh start'"
+adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh start'"
 ```
 
 Állapot, healthd, BatteryService és az utolsó naplósorok:
 
 ```cmd
-adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh status'"
+adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh status'"
 ```
 
 Próba leállítása (eredeti töltöttség visszaállítása):
 
 ```cmd
-adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh stop'"
+adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh stop'"
 ```
 
 [Automatikus indítás telepítése](boot.hu.md).
@@ -66,25 +66,25 @@ adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh stop'"
 Push the script:
 
 ```cmd
-adb push jedi-capacity-trial.sh /data/local/tmp/
+adb push panel-capacity-trial.sh /data/local/tmp/
 ```
 
 Start the V2 trial:
 
 ```cmd
-adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh start'"
+adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh start'"
 ```
 
 Status, healthd, BatteryService and recent log lines:
 
 ```cmd
-adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh status'"
+adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh status'"
 ```
 
 Stop the trial (restore original capacity):
 
 ```cmd
-adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh stop'"
+adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh stop'"
 ```
 
 [Install automatic startup](boot.md).

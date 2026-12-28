@@ -5,7 +5,7 @@
     "rows": 3
   },
   "layout": {
-    "title": "JEDI Home Panel",
+    "title": "Home Assistant Tablet Panel",
     "homePageId": "86b31e17a1e7dc7a",
     "pages": [
       {
@@ -699,7 +699,7 @@
             "id": "973127457d323266",
             "content": {
               "kind": "entity",
-              "entityId": "input_select.jedi_media_valaszto"
+              "entityId": "input_select.panel_media_valaszto"
             },
             "appearance": {
               "label": "Zene és rádió – választó",
@@ -718,7 +718,7 @@
             "id": "e5ed00b7e51be390",
             "content": {
               "kind": "entity",
-              "entityId": "media_player.jedi_zene"
+              "entityId": "media_player.panel_zene"
             },
             "appearance": {
               "label": "Lejátszó",

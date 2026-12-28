@@ -2,7 +2,7 @@
 
 [Magyar](power-build.hu.md) · [Research](../docs/power-research.md)
 
-**Normal JEDI installation does not require battery removal.** The batteryless reference prototype sometimes shuts down completely and is not a validated, reproducible 24/7 power design. Keeping the original battery protection board alone does not demonstrate effective protection. Diagram: prototype topology; construction approval: none.
+**Normal installation does not require battery removal.** The batteryless reference prototype sometimes shuts down completely and is not a validated, reproducible 24/7 power design. Keeping the original battery protection board alone does not demonstrate effective protection. Diagram: prototype topology; construction approval: none.
 
 ![Functional power topology](../docs/images/build/power-topology.svg)
 

@@ -1,15 +1,18 @@
 #!/system/bin/sh
-# JEDI selective capacity trial / célzott töltöttségvizsgálat
-# Supervised, two-hour limit. No BatteryService reset, no boot installation.
-# Felügyelt, kétórás próba. Nincs BatteryService-reset vagy bootmódosítás.
-BASE=/data/local/tmp/jedi_capacity_trial_v2
+# PANEL selective capacity trial / célzott töltöttségvizsgálat
+# Supervised autostart trial / automatikusan induló felügyelt próba.
+# SPDX-License-Identifier: AGPL-3.0-only
+ROOT=/data/local/tablet-panel
+BOOT_ID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null) || exit 2
+case "$BOOT_ID" in ''|*[!0-9a-f-]*) exit 2;; esac
+BASE=$ROOT/run-$BOOT_ID
 SYS=/sys/class/power_supply/battery
 CAP=$SYS/capacity
 RAW=/sys/class/power_supply/sec-fuelgauge/capacity
 RAW_SOC=$SYS/batt_read_raw_soc
 VALUE=$BASE/value
 LOG=$BASE/trial.log
-LIMIT=7200
+LIMIT=36000
 LEASE=8
 
 say() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"; }
@@ -22,6 +25,7 @@ mounted() {
     return 1
 }
 telemetry() {
+    [ ! -e "$ROOT/disabled" ] || return 1
     voltage=$(cat "$SYS/voltage_now") && temperature=$(cat "$SYS/temp") &&
     health=$(cat "$SYS/health") && present=$(cat "$SYS/present") &&
     original=$(cat "$RAW") && raw_soc=$(cat "$RAW_SOC") || return 1
@@ -59,6 +63,7 @@ status)
     tail -n 8 "$LOG" 2>/dev/null || true
     exit 0;;
 start)
+    [ -d "$ROOT" ] && [ ! -e "$ROOT/disabled" ] || { say 'BOOT_GUARD_DISABLED_OR_NOT_INSTALLED'; exit 2; }
     [ ! -e "$BASE" ] || { say 'EXISTING_TRIAL_DIRECTORY; inspect status first'; exit 2; }
     mounted "$REALCAP" && { say 'EXISTING_CAPACITY_MOUNT'; exit 2; }
     telemetry || { say 'ABORT_TELEMETRY'; exit 2; }

@@ -1,25 +1,25 @@
 #!/system/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-only
 # Self-contained installer; no reboot, mount or BatteryService operation.
-# Embedded files: jedi-capacity-boot.sh, jedi-boot-launch.sh, jedi-userinit.sh.
+# Embedded files: panel-capacity-boot.sh, panel-boot-launch.sh, panel-userinit.sh.
 set -eu
 [ "$(id -u)" = 0 ] || { echo ROOT_REQUIRED; exit 1; }
-ROOT=/data/local/jedi-panel
+ROOT=/data/local/tablet-panel
 USERINIT=/data/local/userinit.sh
 [ -r /system/etc/init.d/90userinit ] && grep -q /data/local/userinit.sh /system/etc/init.d/90userinit ||
     { echo USERINIT_HOOK_UNAVAILABLE; exit 1; }
 [ -r /proc/sys/kernel/random/boot_id ] || { echo BOOT_ID_UNAVAILABLE; exit 1; }
-[ ! -e "$ROOT" ] && [ ! -L "$ROOT" ] || { echo EXISTING_JEDI_DIRECTORY; exit 1; }
+[ ! -e "$ROOT" ] && [ ! -L "$ROOT" ] || { echo EXISTING_PANEL_DIRECTORY; exit 1; }
 [ ! -e "$USERINIT" ] && [ ! -L "$USERINIT" ] || { echo EXISTING_USERINIT_NOT_OVERWRITTEN; exit 1; }
 umask 077
 mkdir "$ROOT"
 chmod 700 "$ROOT"
-cat > "$ROOT/jedi-capacity-boot.sh" <<'JEDI_BOOT_GUARD_EOF'
+cat > "$ROOT/panel-capacity-boot.sh" <<'PANEL_BOOT_GUARD_EOF'
 #!/system/bin/sh
-# JEDI selective capacity trial / célzott töltöttségvizsgálat
+# PANEL selective capacity trial / célzott töltöttségvizsgálat
 # Supervised autostart trial / automatikusan induló felügyelt próba.
 # SPDX-License-Identifier: AGPL-3.0-only
-ROOT=/data/local/jedi-panel
+ROOT=/data/local/tablet-panel
 BOOT_ID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null) || exit 2
 case "$BOOT_ID" in ''|*[!0-9a-f-]*) exit 2;; esac
 BASE=$ROOT/run-$BOOT_ID
@@ -188,11 +188,11 @@ while [ ! -f "$BASE/stop" ]; do
     sleep 1
 done
 say 'TRIAL_END'
-JEDI_BOOT_GUARD_EOF
-cat > "$ROOT/jedi-boot-launch.sh" <<'JEDI_BOOT_LAUNCH_EOF'
+PANEL_BOOT_GUARD_EOF
+cat > "$ROOT/panel-boot-launch.sh" <<'PANEL_BOOT_LAUNCH_EOF'
 #!/system/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-only
-ROOT=/data/local/jedi-panel
+ROOT=/data/local/tablet-panel
 SYS=/sys/class/power_supply/battery
 i=0
 while [ "$i" -lt 20 ]; do
@@ -200,37 +200,37 @@ while [ "$i" -lt 20 ]; do
     if [ -r "$SYS/capacity" ] && [ -r "$SYS/voltage_now" ] &&
        [ -r "$SYS/temp" ] && [ -r "$SYS/health" ] && [ -r "$SYS/present" ] &&
        [ -r "$SYS/batt_read_raw_soc" ] && [ -r /sys/class/power_supply/sec-fuelgauge/capacity ]; then
-        exec sh "$ROOT/jedi-capacity-boot.sh" start
+        exec sh "$ROOT/panel-capacity-boot.sh" start
     fi
     sleep 1
     i=$((i+1))
 done
 echo 'BOOT_NOT_STARTED: required telemetry unavailable'
 exit 1
-JEDI_BOOT_LAUNCH_EOF
-cat > "$ROOT/jedi-userinit.sh" <<'JEDI_USERINIT_EOF'
+PANEL_BOOT_LAUNCH_EOF
+cat > "$ROOT/panel-userinit.sh" <<'PANEL_USERINIT_EOF'
 #!/system/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-only
-# JEDI boot trial launcher / rendszerindítási próba
-ROOT=/data/local/jedi-panel
+# PANEL boot trial launcher / rendszerindítási próba
+ROOT=/data/local/tablet-panel
 [ ! -e "$ROOT/disabled" ] || exit 0
-[ -r "$ROOT/jedi-capacity-boot.sh" ] || exit 1
+[ -r "$ROOT/panel-capacity-boot.sh" ] || exit 1
 command -v nohup >/dev/null 2>&1 || exit 1
 # Do not block sysinit; wait only for the expected sysfs files.
 if command -v setsid >/dev/null 2>&1; then
-    nohup setsid sh "$ROOT/jedi-boot-launch.sh" </dev/null >>"$ROOT/boot-launch.log" 2>&1 &
+    nohup setsid sh "$ROOT/panel-boot-launch.sh" </dev/null >>"$ROOT/boot-launch.log" 2>&1 &
 else
-    nohup sh "$ROOT/jedi-boot-launch.sh" </dev/null >>"$ROOT/boot-launch.log" 2>&1 &
+    nohup sh "$ROOT/panel-boot-launch.sh" </dev/null >>"$ROOT/boot-launch.log" 2>&1 &
 fi
 exit 0
-JEDI_USERINIT_EOF
-for p in jedi-capacity-boot.sh jedi-boot-launch.sh jedi-userinit.sh; do
+PANEL_USERINIT_EOF
+for p in panel-capacity-boot.sh panel-boot-launch.sh panel-userinit.sh; do
     sh -n "$ROOT/$p"
     chown 0:0 "$ROOT/$p"
     chmod 700 "$ROOT/$p"
 done
 [ ! -e "$USERINIT" ] && [ ! -L "$USERINIT" ] || exit 1
-( set -C; cat "$ROOT/jedi-userinit.sh" > "$USERINIT" )
+( set -C; cat "$ROOT/panel-userinit.sh" > "$USERINIT" )
 chown 0:0 "$USERINIT"
 chmod 700 "$USERINIT"
 echo BOOT_INSTALLED_NEXT_RESTART

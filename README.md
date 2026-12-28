@@ -1,59 +1,77 @@
-# Home Assistant Tablet Panel — Home Assistant fali kijelző / wall panel
+# Home Assistant Tablet Panel
 
-**[🇭🇺 Magyar útmutató](README.hu.md) | [🇬🇧 English guide](README.en.md)**
+**[🇭🇺 Magyar útmutató](README.hu.md) · [🇬🇧 English guide](README.en.md)**
 
-Régi Android tablet újrahasznosítása natív, érintéses Home Assistant fali vezérlőként.
+## 1. Az ötlet / The idea
 
-Repurpose an old Android tablet as a native, touch-operated Home Assistant wall controller.
+Miért ne kaphatna új életet egy régi Android tablet? A cél egy falra szerelhető, teljes képernyős, érintésre optimalizált okosotthon-vezérlő, amely a Home Assistant funkcióit egyetlen helyen teszi elérhetővé.
 
-![Felszerelt Home Assistant Tablet Panel / Installed Home Assistant Tablet Panel](docs/images/build/mounted-panel-redacted.webp)
+Why not give an old Android tablet a second life? The goal is a wall-mounted, full-screen, touch-first controller that brings Home Assistant functions together in one place.
 
-## Telepítés lépésről lépésre / Installation step by step
+## 2. A koncepció / The concept
 
-1. **Referenciarendszer / Reference system:** [Magyar](README.hu.md) · [English](README.en.md)
-2. **Android / LineageOS:** [Magyar](docs/firmware.hu.md) · [English](docs/firmware.md)
-3. **Home Assistant és Tessera / Home Assistant and Tessera:** [Magyar](docs/setup.hu.md) · [English](docs/setup.md)
-4. **Panelalkalmazás / Panel application:** [Magyar](docs/app-build.md#magyar) · [English](docs/app-build.md#english)
-5. **Kijelzőprofil / Display layout:** [Magyar](layouts/panel-example.hu.layout.json) · [English](layouts/panel-example.en.layout.json)
-6. **Fali keret / Wall enclosure:** [Magyar](hardware/README.hu.md) · [English](hardware/README.md)
-7. **Tápellátás / Power supply:** [Magyar](hardware/power-build.hu.md) · [English](hardware/power-build.md)
-8. **Akkumulátorfelügyelet / Battery monitoring:** [Magyar](tools/experimental/service.hu.md) · [English](tools/experimental/service.md)
-9. **Diagnosztika / Diagnostics:** [Magyar](tools/README.md#magyar) · [English](tools/README.md#english)
-10. **Média / Media:** [Magyar](home-assistant/README.md#magyar) · [English](home-assistant/README.md#english)
+Nagy kezelőgombok, óra, időjárás, termosztát, világítás, energia, zene, rádió és hét kamera gyors elérése. A régi hardver terhelésének csökkentésére egyszerre legfeljebb két kamerakép frissül rendszeresen.
 
-## Üzemeltetés / Operation
+Large controls, clock, weather, climate, lighting, energy, music, radio and quick access to seven cameras. To reduce the load on older hardware, at most two camera images refresh periodically at once.
 
-A referenciapanel működik, az automatikus akkumulátorfelügyelet újraindítás után is elindult. A hosszú távú üzemi teszt folyamatban van. A tablet indításához szükség lehet a külső tápellátás teljes megszakítására, majd visszakapcsolására és kézi bekapcsolásra. Hozzáférhető tápkapcsoló beépítése ajánlott. Áramszünet után a kézi indítás várhatóan elegendő, de ezt még nem igazoltuk.
+![Rendszerkoncepció / System architecture](docs/images/architecture.svg)
 
-The reference panel is operational, and automatic battery monitoring started after reboot. Long-term testing is underway. Starting the tablet may require fully disconnecting and restoring external power, followed by manual power-on. An accessible power switch is recommended. Manual startup after a power outage is expected to suffice but has not yet been verified.
+## 3. A tablet előkészítése / Preparing the tablet
 
-## Letöltések / Downloads
+A referencia egy Samsung Galaxy Tab 3 10.1 LTE (GT-P5220), 32 bites x86 processzorral. A LineageOS 14.1 (Android 7.1.1) rendszerrel új feladatot kapott. A nehézkes böngészős megoldások helyett natív panelkliensre tértünk át.
 
-| Fájl / File | Tartalom / Contents |
-|---|---|
-| [V2.5 Fusion 360 ZIP](hardware/Galaxy_Tab3_GT_P5220_V25_Fusion360.zip) | Szerkeszthető keretforrás / Editable enclosure source |
-| [V2 STL/STEP ZIP](hardware/legacy-v2/Galaxy_Tab3_V2_CN1509.zip) | Korábbi nyomtatható keret / Earlier printable enclosure |
-| [Magyar / Hungarian layout](layouts/panel-example.hu.layout.json) | Tessera példaelrendezés / Example layout |
-| [Angol / English layout](layouts/panel-example.en.layout.json) | Tessera példaelrendezés / Example layout |
-| [Állapot — Windows CMD](tools/panel-status.cmd) | Akkumulátorállapot / Battery status — Windows CMD |
-| [Állapot — Linux/macOS](tools/panel-status.sh) | Akkumulátorállapot / Battery status — shell |
-| [Akkumulátor-napló — Windows](tools/collect-battery.ps1) | Akkumulátornapló / Battery logger — PowerShell |
-| [Célzott V2 próba / Selective V2 trial](tools/experimental/README.md) | Felügyelt kísérleti eszköz / Supervised experimental tool |
-| [Automatikus indítás](tools/experimental/service.hu.md) / [Automatic startup](tools/experimental/service.md) | Battery Guard boot telepítő / boot installer |
-| [Akkumulátor-napló — Linux/macOS](tools/collect-battery.sh) | Akkumulátornapló / Battery logger — shell |
+The reference device is a Samsung Galaxy Tab 3 10.1 LTE (GT-P5220) with a 32-bit x86 processor. LineageOS 14.1 (Android 7.1.1) gave it a new purpose. A native panel client replaced the resource-heavy browser approach.
 
-## Referenciakonfiguráció / Reference configuration
+**[Firmware és telepítés](docs/firmware.hu.md) · [Firmware and installation](docs/firmware.md)**
 
-| Elem / Component | Verzió / Version |
-|---|---|
-| Tablet | Samsung Galaxy Tab 3 10.1 LTE GT-P5220, x86 |
-| Android | LineageOS 14.1 / Android 7.1.1 |
-| Tile Screen | 0.30.1 alapú / based on 0.30.1 |
-| Tessera Screen Manager | 0.4.133 |
-| Home Assistant | Home Assistant OS + ESPHome integration |
+## 4. A kezelőfelület fejlesztése / Developing the interface
 
-## Projektinformáció / Project information
+A Tile Screen 0.30.1 alapú kliens és a Tessera Manager 0.4.133 kapcsolja össze a tabletet a Home Assistant OS rendszerrel. A felület külön oldalakon jeleníti meg a kamerákat, világítást, energiát és médiát.
 
-[Állapot / Status](docs/status.md) · [Közreműködés / Contributing](CONTRIBUTING.md) · [Biztonság / Security](SECURITY.md) · [Licenc / License](LICENSE)
+The Tile Screen 0.30.1-based client and Tessera Manager 0.4.133 connect the tablet to Home Assistant OS. Dedicated pages provide access to cameras, lighting, energy and media.
 
-A cellamentes tápellátás kísérleti; a normál telepítéshez ép gyári akkumulátor és támogatott USB-töltő szükséges. / Batteryless power is experimental; normal installation uses an intact battery and supported USB charger.
+- [Telepítés és párosítás](docs/setup.hu.md) · [Installation and pairing](docs/setup.md)
+- [Magyar mintaprofil](layouts/panel-example.hu.layout.json) · [English example layout](layouts/panel-example.en.layout.json)
+- [Alkalmazás részletei / Application details](docs/app-build.md)
+- [Média / Media](home-assistant/README.md)
+
+## 5. A fali keret megtervezése / Designing the wall enclosure
+
+A saját, két részből álló, 3D nyomtatható tartó a tablet falra szerelését és a kábelek elvezetését szolgálja. A korábbi V2 prototípus után elkészült a szerkeszthető V2.5 Fusion-forrás.
+
+The custom two-part, 3D-printable enclosure provides wall mounting and cable routing. The earlier V2 prototype was followed by the editable V2.5 Fusion source.
+
+![Korábbi V2 keret látványterve / Earlier V2 enclosure concept](docs/images/frame-v2-preview.png)
+
+- [Keret dokumentációja](hardware/README.hu.md) · [Enclosure documentation](hardware/README.md)
+- [V2.5 Fusion 360 ZIP](hardware/Galaxy_Tab3_GT_P5220_V25_Fusion360.zip)
+- [Korábbi V2 STL/STEP / Earlier V2 STL/STEP](hardware/legacy-v2/Galaxy_Tab3_V2_CN1509.zip)
+
+## 6. Tápellátás és akkumulátorfelügyelet / Power and battery monitoring
+
+A normál megoldás ép akkumulátort és támogatott USB-töltőt használ. A referenciaprojektben külön cellamentes prototípus és folyamatos akkumulátorfelügyelet is készült. Az automatikus szolgáltatás újraindítás után működött; a hosszú távú teszt folyamatban van. A cellamentes megoldás tartós biztonsága még nem igazolt.
+
+The standard installation uses an intact battery and supported USB charger. The reference project also explored a batteryless prototype and continuous battery monitoring. The automatic service worked after reboot; long-term testing is underway. Long-term safety of batteryless operation remains unverified.
+
+![Referencia DC–DC modul / Reference DC–DC module](docs/images/build/buck-front.webp)
+
+- [Fényképes tápellátási dokumentáció](hardware/power-build.hu.md) · [Illustrated power documentation](hardware/power-build.md)
+- [Mérési eredmények](docs/power-research.hu.md) · [Measurement results](docs/power-research.md)
+- [Folyamatos szolgáltatás](tools/experimental/service.hu.md) · [Continuous service](tools/experimental/service.md)
+- [ADB diagnosztika / ADB diagnostics](tools/README.md)
+
+## 7. Üzemeltetési tapasztalatok / Operating experience
+
+A tablet indításához szükség lehet a külső tápellátás teljes megszakítására, majd visszakapcsolására és kézi bekapcsolásra. Hozzáférhető tápkapcsoló ajánlott. Áramszünet után várhatóan elegendő a kézi indítás, de ezt még nem igazoltuk.
+
+Starting the tablet may require fully disconnecting and restoring external power, followed by manual power-on. An accessible power switch is recommended. Manual startup after a power outage is expected to suffice but has not yet been verified.
+
+[Projektállapot / Project status](docs/status.md) · [Közreműködés / Contributing](CONTRIBUTING.md) · [Biztonság / Security](SECURITY.md) · [Licenc / License](LICENSE)
+
+## 8. A végeredmény / The result
+
+Egy régi tabletből működő, falra szerelt Home Assistant kezelőpanel lett. A natív kezelőfelület, a kamerák és az okosotthon vezérlése egyetlen eszközön érhető el. A hosszú távú üzemi teszt jelenleg is folyamatban van.
+
+An old tablet has become a working wall-mounted Home Assistant control panel. The native interface, cameras and smart-home controls are available on a single device. Long-term testing is underway.
+
+![A valódi felszerelt panel / Actual installed panel](docs/images/build/mounted-panel-redacted.webp)

@@ -1,6 +1,6 @@
 # Battery Guard – continuous automatic operation
 
-[🇭🇺 Magyar](service.hu.md) · [Home](../../README.en.md) · [ADB tools](../README.md)
+[🇭🇺 Magyar](service.hu.md) · [Home](../../README.en.md) · [ADB tools](../README.en.md)
 
 The service uses the V2 selective capacity override without a time limit. It exposes 100% capacity only while supply telemetry is within the configured window. Independent fuel-gauge, voltage, temperature and battery-health readings remain live. A watchdog restores the original capacity on faults; there is no automatic retry within the same boot cycle. Logs rotate automatically.
 

@@ -8,7 +8,7 @@
 
 ## Files
 
-- [V2.5 Fusion 360 package](Galaxy_Tab3_GT_P5220_V25_Fusion360.zip): latest recovered editable design, source + manifest.
+- [V2.5 Fusion 360 package](Galaxy_Tab3_GT_P5220_V25_Fusion360.zip): editable design, source + manifest.
 - [V2.5 source](fusion-v2.5/Galaxy_Tab3_GT_P5220_V25.py): native sketches, extrusions, lofts, cuts and fillets, not an imported mesh.
 - [Legacy V2 prototype archive](legacy-v2/Galaxy_Tab3_V2_CN1509.zip): front/back STL files, STEP files, Fusion assembly references, generator and preview. **These are V2, not V2.5**. Reference models are not print parts. Earlier fit is not guaranteed.
 
@@ -21,6 +21,6 @@ The target tablet is GT-P5220 (243.1 × 176.1 × 8 mm). V2.5 design envelope app
 3. Inspect the exported mesh and actual slicer fit. The intended Bambu Lab P1S build volume is nominally 256 × 256 × 256 mm. Check exclusion zones, actual clearance, brim/support and orientation. Do not disable the exclusion zone. The original compact version specifies 2 mm side walls; check stiffness on your material before committing to a full print.
 4. Verify tablet, button, camera, ports, wall fasteners and USB bend allowance with a physical test piece. Choose suitable fastening, enclosure materials, ventilation and cable strain relief. Keep power equipment independently safe and accessible. The electronics reference cavity is not an approved electrical enclosure.
 
-No V2.5 STL was recovered in the current export. It can be generated with the script; we do not relabel old STL files as V2.5. The latest source is authentic to the project archive, but has not been re-run here in Fusion.
+**V2.5 file status:** Fusion source available; STL export pending. V2 STL/STEP is a separate revision. Fusion execution test: pending.
 
 See the actual installed panel and separate experimental power build in the [photo documentation](power-build.md).

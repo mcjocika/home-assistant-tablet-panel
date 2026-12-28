@@ -18,7 +18,7 @@ A firmware-frissítést **ép gyári akkumulátorral és stabil gyári táplál�
 | ADB | [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools) |
 | Windows USB-driver és Odin | Megbízható, ellenőrizhető forrásból, a készülékhez megfelelő verzió. Ismeretlen, módosított Odin-telepítőt ne használj. |
 
-A ROM dátuma egyezik a referencia kernel 2017. április 6-i dátumával, de a letöltött ROM és a referencia teljes bináris egyezését nem ellenőriztük; a fájlokat itt nem tükrözzük. Az MD5 csak a közzétett fájl véletlen sérülésének ellenőrzésére szolgál, nem hiteles digitális aláírás. Windowsban: `certutil -hashfile lineage-14.1-20170406-UNOFFICIAL-santos10lte.zip MD5`.
+A ROM dátuma megegyezik a referencia kernel 2017. április 6-i dátumával. Bináris egyezés: nem ellenőrzött. Letöltés: eredeti forrás. Az MD5 csak a közzétett fájl véletlen sérülésének ellenőrzésére szolgál, nem hiteles digitális aláírás. Windowsban: `certutil -hashfile lineage-14.1-20170406-UNOFFICIAL-santos10lte.zip MD5`.
 
 ## 2. Telepítési sorrend (közösségi recovery-eljárás)
 
@@ -28,4 +28,4 @@ A ROM dátuma egyezik a referencia kernel 2017. április 6-i dátumával, de a l
 4. Install → válaszd a `santos10lte` ROM ZIP-et → erősítsd meg. Sikeres telepítés után Reboot System. Hiba esetén ne erőltesd, térj vissza a mentéshez. Első indulás percekig tarthat. Google-csomag nem szükséges a panelhez; ha külön igény van rá, csak x86 és Android 7.1 kompatibilis legális csomag jöhet szóba.
 5. Ellenőrizd az Android indulását, érintést, Wi-Fi-t, hangot és normál akkumulátorkezelést. Az USB debugging engedélyezése után `adb devices`, `adb shell getprop ro.build.display.id`, `adb shell getprop ro.product.cpu.abi`. A referencia build: `lineage_santos10lte-userdebug 7.1.1 NOF27B 7282b955dd test-keys`.
 
-A lépések közösségi dokumentációra támaszkodnak, **új, tiszta telepítést e projekt keretében nem reprodukáltunk**. [Közösségi ROM/recovery leírás](https://4pda.to/forum/index.php?showtopic=815066) · [Kernel forrás CM14.1](https://github.com/santos10-dev/android_kernel_samsung_santos10/tree/cm-14.1). Ez az eljárás nem a JEDI tápellátási kísérlet része. Ha működik a rendszer, folytasd a [Home Assistant telepítéssel](setup.hu.md).
+Forrás: közösségi telepítési dokumentáció. Tiszta telepítési teszt: függőben. [Közösségi ROM/recovery leírás](https://4pda.to/forum/index.php?showtopic=815066) · [Kernel forrás CM14.1](https://github.com/santos10-dev/android_kernel_samsung_santos10/tree/cm-14.1). Ez az eljárás nem a JEDI tápellátási kísérlet része. Ha működik a rendszer, folytasd a [Home Assistant telepítéssel](setup.hu.md).

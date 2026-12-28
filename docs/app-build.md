@@ -1,19 +1,25 @@
-# JEDI APK / JEDI alkalmazás
+# JEDI Home Panel APK / alkalmazás
 
-The original developer supplied `JEDI-Home-Panel-0.2-dev.apk`. The archive and manifest were inspected on 2026-12-28; the APK is not currently distributed here. / A fejlesztő átadta a fájlt, az archívum és a manifest ellenőrizve; a binárist egyelőre nem terjesztjük nyilvánosan.
+[Magyar](#magyar) · [English](#english)
 
-| Field / mező | Value / érték |
+| Adat / Field | Érték / Value |
 |---|---|
-| Filename | `JEDI-Home-Panel-0.2-dev.apk` |
-| Manifest package | `app.tilescreen` |
-| Manifest version | `0.30.1-jedi.2` |
-| Display name | JEDI Home Panel |
-| Size | 1,426,981 bytes |
+| Fájlnév / Filename | `JEDI-Home-Panel-0.2-dev.apk` |
+| Csomag / Package | `app.tilescreen` |
+| Manifest verzió / Manifest version | `0.30.1-jedi.2` |
+| Név / Display name | JEDI Home Panel |
+| Méret / Size | 1,426,981 bytes |
 | SHA-256 | `315bbc0df8c7e607ee6b2934c4496da694fa1596a43eea6cab3569df560b63c1` |
-| Archive test | Passed / sikeres ZIP CRC |
+| ZIP CRC | PASS |
 
-The filename's `0.2-dev` is not the manifest version. A limited scan found no JWT or common private IPv4 literals in the DEX or bundled translation JSON; this is not a full security or signature verification. Camera, microphone, location and other permissions occur in the manifest. Review permissions before installing.
+## Magyar
 
-The modified client is based on [Tile Screen](https://github.com/tek79/tilescreen), licensed AGPL-3.0. We must obtain the exact corresponding modified source, assets, build instructions and license notices before public binary redistribution (AGPL section 6). The original development directory is not available in this repository yet. Do not treat upstream source alone as the corresponding source of the modified APK. Until then use the upstream [releases](https://github.com/tek79/tilescreen/releases) or build instructions and expect visual differences. / A módosított APK közzétételéhez szükség van a hozzá tartozó pontos forrásra, buildleírásra és licencinformációkra; addig az upstream kiadások használhatók, a külső megjelenés eltérhet.
+Alap: [Tile Screen](https://github.com/tek79/tilescreen), AGPL-3.0. Kiadási állapot: fejlesztői APK rendelkezésre áll; a módosított forráskód és buildutasítás közzététele után terjeszthető a bináris. Addig: [Tile Screen upstream kiadások](https://github.com/tek79/tilescreen/releases).
 
-Once an audited APK is available from the correct developer, use `adb install -r <apk-file>` over USB or Android's local package installer. Back up layout/settings first. If signing keys differ, do not uninstall or overwrite automatically; resolve signature compatibility and preserve data. Choose Tile Screen as Home launcher only after confirming that the ordinary launcher remains recoverable. The reference custom APK is already known to run on the reference tablet; the supplied file was not independently installed for this documentation update.
+Telepítés ellenőrzött, kompatibilis APK-val USB-n: `adb install -r TileScreen.apk`. Aláíráseltérés esetén mentsd a konfigurációt a csomag cseréje előtt. Kamera-, mikrofon- és helyengedélyeket csak szükség szerint adj. A JEDI APK archívuma ellenőrzött; teljes aláírás-, biztonsági és újratelepítési teszt nem történt.
+
+## English
+
+Based on [Tile Screen](https://github.com/tek79/tilescreen), AGPL-3.0. Release state: development APK available; binary distribution pending publication of corresponding modified source and build instructions. Until release: [upstream Tile Screen releases](https://github.com/tek79/tilescreen/releases).
+
+Install a verified compatible APK via USB: `adb install -r TileScreen.apk`. On signature mismatch, back up configuration before replacing the package. Grant camera, microphone and location permissions only as needed. The JEDI APK archive was checked; full signature, security and reinstall tests have not been performed.

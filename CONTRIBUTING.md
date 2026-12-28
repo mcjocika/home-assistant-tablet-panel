@@ -1,7 +1,9 @@
-# Contributing / Hozzájárulás
+# Közreműködés / Contributing
 
-English and Hungarian issues welcome. Include exact model, OS version, architecture, upstream app and manager version, reproduction steps and expected/actual behavior. For CAD, specify revision, printer/slicer, material and measured fit. Do not post private telemetry or home screenshots without redaction.
+## Magyar
 
-Please keep changes versioned and distinguish observed tests from proposals. No scripts that disable hardware protection, expose ADB publicly, fake safety measurements or change a boot partition without a recovery plan.
+Hibajelentés: tabletmodell, Android-verzió, architektúra, Tile Screen/Tessera verzió, reprodukciós lépések, elvárt és tényleges eredmény. CAD: revízió, nyomtató, szeletelő, anyag, mért illesztés. Személyes naplókat és hozzáférési kulcsokat ne tölts fel. A mért eredmények és javaslatok legyenek elkülönítve.
 
-Magyarul is szívesen fogadunk hibajegyeket: modell, rendszerverzió, architektúra, app/manager verzió, reprodukciós lépések és tényleges eredmény. CAD esetén revízió, nyomtató, szeletelő, anyag, mért illesztés. Ne tölts fel privát naplót, kameraanyagot, kulcsot vagy címet. A mért eredményeket különítsük el a javaslatoktól.
+## English
+
+Issue reports: tablet model, Android version, architecture, Tile Screen/Tessera versions, reproduction steps, expected and actual result. CAD: revision, printer, slicer, material and measured fit. Do not post personal logs or access keys. Distinguish observed results from proposals.

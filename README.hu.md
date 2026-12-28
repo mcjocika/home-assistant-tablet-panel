@@ -1,18 +1,18 @@
 # JEDI Home Panel — Home Assistant kijelző régi Android tabletekből
 
-[🇬🇧 English](README.md) · [Telepítés](docs/setup.hu.md) · [3D nyomtatható fali keret](hardware/README.hu.md) · [Tápellátási kutatás](docs/power-research.hu.md)
+[🇬🇧 English](README.en.md) · [Tartalomjegyzék / Index](README.md) · [Telepítés](docs/setup.hu.md) · [3D nyomtatható fali keret](hardware/README.hu.md) · [Tápellátási kutatás](docs/power-research.hu.md)
 
 Adj új életet egy régi tabletnek: teljes képernyős, érintésre optimalizált fali Home Assistant vezérlőpanel, nehéz böngészős felület nélkül. Független barkácsprojekt, nem hivatalos Home Assistant-, Tessera- vagy Samsung-termék.
 
 ![JEDI Home Panel látványterve](docs/images/jedi-panel-concept.png)
 
-*A projekt eredeti grafikai koncepciója, nem képernyőfotó vagy valódi kameraélőkép.*
+*Grafikai koncepció.*
 
 ![Valódi felszerelt JEDI panel, privát kameraképek kitakarva](docs/images/build/mounted-panel-redacted.webp)
 
-*2026. december 24-i valódi referenciafotó; a kameraképektől és otthoni személyes részletektől megtisztítva.*
+*Felszerelt referenciapanel, 2026-12-24.*
 
-**Új:** [LineageOS telepítés](docs/firmware.hu.md) · [JEDI APK adatai](docs/app-build.md) · [Fényképes tápellátási dokumentáció](hardware/power-build.hu.md)
+**Dokumentáció:** [LineageOS telepítés](docs/firmware.hu.md) · [JEDI APK adatai](docs/app-build.md) · [Fényképes tápellátási dokumentáció](hardware/power-build.hu.md)
 
 ## Referenciarendszer
 
@@ -41,7 +41,7 @@ A referenciapanel natív klienssel működik. A nagy kezelőgombok mellett kamer
 
 - **A referenciaeszközön működik:** natív panel, Tessera kapcsolat és felszerelt fali tartó.
 - **Elérhető:** kétnyelvű dokumentáció, mintaprofilok, CAD források, korábbi nyomtatható STL/STEP csomag, eredeti illusztrációk és csak olvasó diagnosztikai eszközök.
-- **Még nincs itt:** az átadott módosított JEDI APK nyilvános kiadása és annak megfelelő forráskódja (a fejlesztői gép jelenleg offline). Az upstream app kinézete eltérhet.
+- **Még nincs itt:** az átadott módosított JEDI APK nyilvános kiadása és annak megfelelő forráskódja; kiadási állapot: a módosított forráskód közzététele függőben.
 - **Kísérleti:** akkumulátor nélküli táplálás és AC-állapotjelzés. Felügyelet nélküli 24/7 üzemre nincs igazolva, nem telepítési útmutató.
 
 [Részletes állapot](docs/status.md) · [Tápellátási kutatás](docs/power-research.hu.md)

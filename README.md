@@ -1,53 +1,51 @@
-# JEDI Home Panel — Home Assistant display for old Android tablets
+# JEDI Home Panel — Home Assistant fali kijelző / wall panel
 
-[🇭🇺 Magyar leírás](README.hu.md) · [Setup](docs/setup.md) · [3D-printed enclosure](hardware/README.md) · [Power research](docs/power-research.md)
+**[🇭🇺 Magyar útmutató](README.hu.md) | [🇬🇧 English guide](README.en.md)**
 
-Give an old tablet a second life as a wall-mounted, touch-first Home Assistant control panel, without relying on a heavy browser dashboard. This is an independent DIY project, not an official Home Assistant, Tessera or Samsung product.
+Régi Android tablet újrahasznosítása natív, érintéses Home Assistant fali vezérlőként.
 
-![JEDI Home Panel graphical concept](docs/images/jedi-panel-concept.png)
+Repurpose an old Android tablet as a native, touch-operated Home Assistant wall controller.
 
-*Original project concept illustration, not a screenshot or real camera feed.*
+![Felszerelt JEDI Home Panel / Installed JEDI Home Panel](docs/images/build/mounted-panel-redacted.webp)
 
-![Actual wall-mounted JEDI panel, private camera views redacted](docs/images/build/mounted-panel-redacted.webp)
+## Telepítési útmutató / Installation guide
 
-*Actual reference photo, December 24, 2026; private camera views and household details removed.*
+| Lépés / Step | 🇭🇺 Magyar | 🇬🇧 English |
+|---|---|---|
+| 1. Referenciarendszer / Reference system | [Áttekintés](README.hu.md) | [Overview](README.en.md) |
+| 2. Android / LineageOS 14.1 | [Firmware, TWRP, Odin](docs/firmware.hu.md) | [Firmware, TWRP, Odin](docs/firmware.md) |
+| 3. Home Assistant OS / Tessera | [Telepítés, párosítás](docs/setup.hu.md) | [Installation, pairing](docs/setup.md) |
+| 4. JEDI Home Panel APK | [Alkalmazás és verzió](docs/app-build.md#magyar) | [Application and version](docs/app-build.md#english) |
+| 5. Kijelzőprofil / Display layout | [Magyar JSON](layouts/jedi-example.hu.layout.json) | [English JSON](layouts/jedi-example.en.layout.json) |
+| 6. 3D nyomtatás / 3D printing | [Fali keret](hardware/README.hu.md) | [Wall enclosure](hardware/README.md) |
+| 7. Tápellátás / Power | [Fényképek, kapcsolási rajz](hardware/power-build.hu.md) | [Photos, power diagram](hardware/power-build.md) |
+| 8. Akkumulátorkutatás / Battery research | [Vizsgálati eredmények](docs/power-research.hu.md) | [Test results](docs/power-research.md) |
+| 9. ADB diagnosztika / ADB diagnostics | [Használat](tools/README.md#magyar) | [Usage](tools/README.md#english) |
+| 10. Médialejátszás / Media | [Opcionális csomagok](home-assistant/README.md#magyar) | [Optional packages](home-assistant/README.md#english) |
 
-**New:** [LineageOS installation](docs/firmware.md) · [JEDI APK details](docs/app-build.md) · [Photo build and power topology](hardware/power-build.md)
+## Letöltések / Downloads
 
-## Reference installation
-
-| Component | Reference configuration |
+| Fájl / File | Tartalom / Contents |
 |---|---|
-| Tablet | Samsung Galaxy Tab 3 10.1 LTE, GT-P5220, 1280 × 800 |
-| Android | LineageOS 14.1 (Android 7.1.1), x86 32-bit |
-| Panel client | Tile Screen 0.30.1-jedi.2 (local customization) |
-| Screen manager | Tessera Manager 0.4.133 |
-| Home Assistant | Home Assistant OS with ESPHome integration |
-| Enclosure | Custom two-part wall mount; Fusion 360 source V2.5 and earlier printable V2 files |
+| [V2.5 Fusion 360 ZIP](hardware/Galaxy_Tab3_GT_P5220_V25_Fusion360.zip) | Szerkeszthető keretforrás / Editable enclosure source |
+| [V2 STL/STEP ZIP](hardware/legacy-v2/Galaxy_Tab3_V2_CN1509.zip) | Korábbi nyomtatható keret / Earlier printable enclosure |
+| [Magyar / Hungarian layout](layouts/jedi-example.hu.layout.json) | Tessera példaelrendezés / Example layout |
+| [Angol / English layout](layouts/jedi-example.en.layout.json) | Tessera példaelrendezés / Example layout |
+| [Akkumulátor-napló — Windows](tools/collect-battery.ps1) | Battery logger — PowerShell |
+| [Akkumulátor-napló — Linux/macOS](tools/collect-battery.sh) | Battery logger — shell |
 
-The reference panel runs a native client. The design prioritizes large controls, quick camera access (at most two periodically refreshed camera tiles per page in the public example), lights, climate, weather, clock, energy and media. The reference household uses seven cameras; the public template has seven generic camera slots.
+## Referenciakonfiguráció / Reference configuration
 
-## Start here
+| Elem / Component | Verzió / Version |
+|---|---|
+| Tablet | Samsung Galaxy Tab 3 10.1 LTE GT-P5220, x86 |
+| Android | LineageOS 14.1 / Android 7.1.1 |
+| JEDI Tile Screen | 0.30.1-jedi.2 |
+| Tessera Screen Manager | 0.4.133 |
+| Home Assistant | Home Assistant OS + ESPHome integration |
 
-1. Read the [setup guide](docs/setup.md). Use a supported battery and the ordinary charger for the initial setup.
-2. Install [Tile Screen](https://github.com/tek79/tilescreen) and [Tessera](https://github.com/agillis/tessera) from their upstream repositories. Choose releases compatible with your device, including x86 if applicable.
-3. Customize the [English](layouts/jedi-example.en.layout.json) or [Hungarian](layouts/jedi-example.hu.layout.json) Tessera example and replace all placeholder entity IDs.
-4. Print the [enclosure](hardware/README.md) after checking fit and your slicer's build area. The editable V2.5 source and older V2 STL/STEP archive are distinct revisions.
-5. For troubleshooting, use the [read-only ADB diagnostics](tools/README.md).
+## Projektinformáció / Project information
 
-![Architecture of Home Assistant and the tablet](docs/images/architecture.svg)
+[Állapot / Status](docs/status.md) · [Közreműködés / Contributing](CONTRIBUTING.md) · [Biztonság / Security](SECURITY.md) · [Licenc / License](LICENSE)
 
-## Project status
-
-- **Working on the reference installation:** native panel and wall mounting, Tile Screen/Tessera pairing.
-- **Provided now:** bilingual documentation, example layouts, CAD scripts, historical printable STL/STEP archive, original design illustrations and read-only diagnostics.
-- **Not yet included:** public distribution of the supplied custom APK pending its exact corresponding modified source (private development workstation currently unavailable). Stock upstream does not necessarily match the visual customization.
-- **Experimental:** batteryless power conversion and AC-state reporting. Not validated for unattended 24/7 service. Do not copy it as an installation recipe.
-
-See [status and roadmap](docs/status.md) and [power research](docs/power-research.md).
-
-## License and credits
-
-Original scripts, example configurations and CAD in this repository are intended to be released under AGPL-3.0; see [LICENSE](LICENSE). Upstream Tile Screen and Tessera are separately licensed under AGPL-3.0 and belong to their authors. No upstream APK or modified binary is redistributed here. The project is unaffiliated with Samsung, Home Assistant, ESPHome or Autodesk.
-
-Contributions, fit reports and reproducible problems are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) before posting logs.
+A cellamentes tápellátás kísérleti; a normál telepítéshez ép gyári akkumulátor és támogatott USB-töltő szükséges. / Batteryless power is experimental; normal installation uses an intact battery and supported USB charger.

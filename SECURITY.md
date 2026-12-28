@@ -1,5 +1,9 @@
-# Security and privacy / Biztonság és adatvédelem
+# Biztonság és adatvédelem / Security and privacy
 
-Ancient Android builds lack modern security updates. Keep the panel on a trusted, restricted network; never expose ADB to the internet. Disable it outside debugging. Use no administrator tokens in examples. Report security issues without credentials or personal information. If a hardware fault is suspected, stop using the affected setup until qualified review. This repository does not certify a custom power supply or 24/7 installation.
+## Magyar
 
-Régi Android esetén nincs korszerű biztonsági frissítés. Megbízható, korlátozott hálózatot használj; ADB ne legyen internet felől elérhető és hibakeresés után kapcsold ki. A minták ne tartalmazzanak admin tokeneket. Hibajelentésből távolítsd el a privát adatokat. Hardverhiba gyanújánál állítsd le az érintett rendszert szakértői ellenőrzésig. Ez a projekt nem minősített tápegység vagy 24/7 telepítés.
+Android 7.1: elavult rendszer. Használj korlátozott, megbízható helyi hálózatot; ADB ne legyen internet felől elérhető. Hibajelentésekben ne szerepeljen jelszó, token, személyes vagy kamerainformáció. Hardverhiba gyanújánál állítsd le az érintett rendszert szakértői ellenőrzésig. A cellamentes kísérlet nem minősített tápegység vagy 24/7 telepítés.
+
+## English
+
+Android 7.1 is obsolete. Use a restricted, trusted local network; never expose ADB publicly. Do not include passwords, tokens, private data or camera information in reports. If a hardware fault is suspected, stop using the affected system pending qualified review. The batteryless experiment is not a certified power supply or 24/7 installation.

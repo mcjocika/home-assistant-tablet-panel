@@ -8,7 +8,7 @@
 
 ## Fájlok
 
-- [V2.5 Fusion 360 csomag](Galaxy_Tab3_GT_P5220_V25_Fusion360.zip): a legfrissebb visszakeresett szerkeszthető forrás és manifest.
+- [V2.5 Fusion 360 csomag](Galaxy_Tab3_GT_P5220_V25_Fusion360.zip): szerkeszthető forrás és manifest.
 - [V2.5 forrás](fusion-v2.5/Galaxy_Tab3_GT_P5220_V25.py): natív Fusion-vázlatok, kihúzások, loftok, kivágások és lekerekítések.
 - [Korábbi V2 prototípuscsomag](legacy-v2/Galaxy_Tab3_V2_CN1509.zip): elő- és hátlap STL, STEP, Fusion összeállítási referencia, generátor, előnézet. **V2, nem V2.5**. A referenciaalkatrészek nem nyomtatandók; illesztésük nem garantált.
 
@@ -21,6 +21,6 @@ A cél a GT-P5220 (243,1 × 176,1 × 8 mm). A V2.5 külső mérete kb. 249,6 × 
 3. Ellenőrizd ténylegesen a szeletelőben a méretet, tiltott területeket, peremet és támasztékot. A Bambu Lab P1S névleges asztala 256 × 256 mm. Ne kapcsold ki a tiltott területet. A kompakt kivitel 2 mm-es oldalfalait merevség szempontjából próbáld ki.
 4. Ellenőrizd a tablet, gombok, kamera, csatlakozók, fali rögzítők és USB-kábel hajlítási ráhagyásának helyét. Legyen megfelelő rögzítés, szellőzés és kábel-tehermentesítés. A modell elektronikafészke nem minősített villamos ház.
 
-A V2.5 végleges STL exportját ebben a mentésben nem találtuk meg; a mellékelt szkriptből generálható. Nem nevezzük át a korábbi V2 STL-eket V2.5-re. Az eredeti Fusion forrást itt nem futtattuk újra.
+**V2.5 fájlállapot:** Fusion-forrás elérhető; STL-export generálandó. A V2 STL/STEP külön revízió. Fusion futtatási teszt: függőben.
 
 A valódi felszerelés fényképe és a külön akkumulátor nélküli kísérlet: [fényképes tápellátási dokumentáció](power-build.hu.md).

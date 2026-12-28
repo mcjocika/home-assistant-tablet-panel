@@ -1,19 +1,39 @@
-# Read-only ADB diagnostics / Csak olvasó ADB-diagnosztika
+# ADB diagnosztika / ADB diagnostics
 
-Use official [ADB](https://developer.android.com/tools/releases/platform-tools). Connect to your own tablet first, using a local trusted network or USB. These scripts select a connected device, collect a limited set of battery telemetry, and modify no settings. No root required. ADB and logs are sensitive: never publish raw logs containing IPs, serials, Wi-Fi information, names or camera images.
+[Magyar](#magyar) · [English](#english)
 
-Windows PowerShell (from the repository, with adb on PATH):
+## Magyar
+
+Telepítsd a [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools) csomagot. Csatlakozz a saját tablethez USB-n vagy megbízható helyi hálózaton. A naplózók csak olvasnak; root nem szükséges.
+
+**Windows PowerShell**
 
 ```powershell
 .\tools\collect-battery.ps1 -Samples 20 -IntervalSeconds 60 -OutputFile battery-log.txt
 ```
 
-Linux / macOS:
+**Linux / macOS**
 
 ```sh
 sh tools/collect-battery.sh 20 60 battery-log.txt
 ```
 
-Set `ANDROID_SERIAL` if multiple devices are connected. Ctrl+C stops logging. Do not use any of these samples as certified electrical safety limits.
+Több eszköznél állítsd be az `ANDROID_SERIAL` változót. Megszakítás: Ctrl+C. Nyers személyes naplókat ne publikálj.
 
-Magyarul: először a saját, megbízható eszközödre csatlakozz. A program csak a szükséges akkumulátoradatokat olvassa és időbélyeggel menti, root és beállításmódosítás nélkül. Több eszköz esetén az `ANDROID_SERIAL` környezeti változóval válassz. Nyers naplót ne publikálj személyes/hálózati adatokkal. A mérés nem hitelesített villamos biztonsági vizsgálat.
+## English
+
+Install [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools). Connect to your own tablet using USB or a trusted local network. Loggers are read-only and do not require root.
+
+**Windows PowerShell**
+
+```powershell
+.\tools\collect-battery.ps1 -Samples 20 -IntervalSeconds 60 -OutputFile battery-log.txt
+```
+
+**Linux / macOS**
+
+```sh
+sh tools/collect-battery.sh 20 60 battery-log.txt
+```
+
+Set `ANDROID_SERIAL` if multiple devices are connected. Stop with Ctrl+C. Do not publish unredacted personal logs.

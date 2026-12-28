@@ -1,11 +1,21 @@
-# Optional media presets / Opcionális média csomagok
+# Opcionális médiacsomagok / Optional media packages
 
-Sanitized versions of the JEDI universal media player and selector packages. They are **examples**, not automatically loadable or tested on a clean HA instance.
+[Magyar](#magyar) · [English](#english)
 
-- `jedi_zene.yaml.example`: universal player bridge; replace every `media_player.example_tablet` with your own player.
-- `jedi_media_lista.yaml.example`: media list helper, requires the bridge and a configured Radio Browser / DLNA source. Replace the sample DLNA server name **and category/track identifiers** with actual identifiers from your own media browser. Generic DLNA object IDs are server-dependent.
-- The example layout references `media_player.jedi_zene` and `input_select.jedi_media_valaszto`. If you skip both optional packages, replace these tiles with your own normal media player.
+## Magyar
 
-Back up your Home Assistant configuration. Use the supported packages configuration from Home Assistant's documentation, copy a reviewed template to your packages folder without the .example extension, validate configuration and only then reload/restart. Do not overwrite an existing package.
+| Fájl | Funkció |
+|---|---|
+| [jedi_zene.yaml.example](jedi_zene.yaml.example) | Univerzális médialejátszó; cseréld a `media_player.example_tablet` entitást. |
+| [jedi_media_lista.yaml.example](jedi_media_lista.yaml.example) | Média-választó; a DLNA szerver, kategóriák és zeneszámok azonosítói rendszerfüggők. |
 
-Magyarul: a két fájl a JEDI médialejátszó és választó csomag általánosított mintája. Az `example_tablet` lejátszót, a DLNA szervert és az összes hozzá tartozó kategória/zeneszám azonosítóját a saját rendszered szerint cseréld. A csomagok használata opcionális; ellenőrzés és konfigurációmentés nélkül ne töltsd be. A mintát külön HA példányban még nem teszteltük.
+Mindkét csomag opcionális. Ha nem használod, a kijelzőprofil `media_player.jedi_zene` és `input_select.jedi_media_valaszto` csempéit cseréld saját médialejátszóra. Mentsd a HA konfigurációját, másold a testreszabott csomagot `.example` kiterjesztés nélkül a packages mappába, ellenőrizd a konfigurációt, majd töltsd újra. Ne írd felül a meglévő csomagot. Ellenőrzési állapot: YAML szintaxis ellenőrzött; tiszta HA példányon nem tesztelt.
+
+## English
+
+| File | Function |
+|---|---|
+| [jedi_zene.yaml.example](jedi_zene.yaml.example) | Universal media player; replace `media_player.example_tablet`. |
+| [jedi_media_lista.yaml.example](jedi_media_lista.yaml.example) | Media selector; DLNA server, category and track IDs are installation-specific. |
+
+Both packages are optional. If omitted, replace layout tiles referencing `media_player.jedi_zene` and `input_select.jedi_media_valaszto` with your own media player. Back up HA configuration, copy the customized package into the packages folder without `.example`, validate and reload. Do not overwrite an existing package. Validation: YAML syntax checked; not tested on a clean HA instance.

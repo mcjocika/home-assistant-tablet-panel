@@ -18,7 +18,7 @@ Perform firmware installation **on a workbench with an intact original battery, 
 | ADB | [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools) |
 | Windows USB driver and Odin | Obtain a trustworthy, verifiable device-compatible version; do not use unknown modified installers. |
 
-The ROM date matches the reference kernel's April 6, 2017 date, but exact binary equivalence of the downloaded ROM to the reference has not been verified. We do not mirror the firmware. MD5 checks accidental corruption against the publisher's value, not authenticity. On Windows: `certutil -hashfile lineage-14.1-20170406-UNOFFICIAL-santos10lte.zip MD5`.
+ROM date matches the reference kernel, April 6, 2017. Binary equivalence: unverified. Download: original source. MD5 checks accidental corruption against the publisher's value, not authenticity. On Windows: `certutil -hashfile lineage-14.1-20170406-UNOFFICIAL-santos10lte.zip MD5`.
 
 ## 2. Installation sequence (community recovery procedure)
 
@@ -28,4 +28,4 @@ The ROM date matches the reference kernel's April 6, 2017 date, but exact binary
 4. Install → select the `santos10lte` ROM ZIP → confirm. Reboot System only on success. If it fails, stop and recover from backup. The first boot may take several minutes. Google apps are not required for this panel; any separately needed legitimate package must match x86 / Android 7.1.
 5. Check boot, touch, Wi-Fi, sound and normal battery operation. Enable USB debugging if needed and run `adb devices`, `adb shell getprop ro.build.display.id`, `adb shell getprop ro.product.cpu.abi`. Reference build: `lineage_santos10lte-userdebug 7.1.1 NOF27B 7282b955dd test-keys`.
 
-This sequence is based on community documentation; **we have not repeated a fresh install for this repository**. [Community ROM/recovery documentation](https://4pda.to/forum/index.php?showtopic=815066) · [CM14.1 kernel source](https://github.com/santos10-dev/android_kernel_samsung_santos10/tree/cm-14.1). It is separate from the experimental power modification. Proceed to [Home Assistant setup](setup.md) once the system is functional.
+Source: community installation documentation. Clean-install test: pending. [Community ROM/recovery documentation](https://4pda.to/forum/index.php?showtopic=815066) · [CM14.1 kernel source](https://github.com/santos10-dev/android_kernel_samsung_santos10/tree/cm-14.1). It is separate from the experimental power modification. Proceed to [Home Assistant setup](setup.md) once the system is functional.

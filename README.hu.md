@@ -24,7 +24,7 @@ A Tile Screen 0.30.1 alapú kliens és a Tessera Manager 0.4.133 kapcsolja össz
 
 - [Telepítés és párosítás](docs/setup.hu.md)
 - [Magyar mintaprofil](layouts/panel-example.hu.layout.json)
-- [Alkalmazás részletei](docs/app-build.md)
+- [Alkalmazás részletei](docs/app-build.hu.md)
 - [Média](home-assistant/README.md)
 
 ## 5. A fali keret megtervezése

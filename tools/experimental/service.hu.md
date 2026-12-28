@@ -1,14 +1,14 @@
 # Battery Guard – folyamatos automatikus üzem
 
-[English](service.md) · [ADB eszközök](../README.md)
+[🇬🇧 English](service.md) · [Főoldal](../../README.hu.md) · [ADB eszközök](../README.md)
 
 A szolgáltatás a V2 célzott töltöttség-felülbírálását használja, időkorlát nélkül. Csak megfelelő tápellátási adatok mellett tartja a panel által olvasott töltöttséget 100%-on. A független fuel gauge, feszültség, hőmérséklet és az akkumulátorállapot olvasása változatlan. A watchdog hibánál visszaállítja az eredeti töltöttségadatot; ugyanabban a rendszerindítási ciklusban nincs automatikus újrapróbálkozás. A napló automatikusan forog.
 
-Megszakítási feltételek: 3,95–4,12 V, 15–40 °C, Good, present=1 és érvényes független fuel gauge adatok. Ezek a referenciapróba feltételei. [Tápellátás](../../hardware/power-build.hu.md).
+Működési feltételek: 3,95–4,12 V, 15–40 °C, Good, present=1 és érvényes független fuel gauge adatok. Ezek a referenciapróba feltételei. [Tápellátás](../../hardware/power-build.hu.md).
 
-Kiadási állapot: a V2 célzott átállása működött a referenciaeszközön. A folyamatos indítócsomag szimulált telepítési és hibakezelési próbája sikeres; a készülékes újraindítás és tartós működés ellenőrzése függőben.
+Kiadási állapot: a V2 célzott átállása működött a referenciaeszközön. A folyamatos indítócsomag szimulált telepítési és hibakezelési próbája sikeres; a készülékes újraindítás a tulajdonos visszajelzése szerint sikeres, a hosszú távú teszt folyamatban van.
 
-## Letöltés
+## 1. Letöltés
 
 Windows CMD:
 
@@ -16,7 +16,7 @@ Windows CMD:
 curl.exe -fL -o panel-install-service.sh https://raw.githubusercontent.com/mcjocika/home-assistant-tablet-panel/main/tools/experimental/panel-install-service.sh
 ```
 
-## Telepítés
+## 2. Telepítés
 
 Feltöltés ADB-n:
 
@@ -38,7 +38,7 @@ Ellenőrzés:
 adb shell "su -c 'ls -l /data/local/userinit.sh /data/local/tablet-panel-service/panel-capacity-service.sh'"
 ```
 
-## ADB-újraindítás
+## 3. ADB-újraindítás
 
 Sikeres telepítés után, a készülék mellett:
 
@@ -48,7 +48,7 @@ adb reboot
 
 Várd meg a rendszer és a hálózat felállását. ADB Wi-Fi esetén szükség szerint csatlakozz újra a saját eszközed IP-címével. Ha az eredeti töltöttség eléri a 0%-ot, a készülék a boot hook előtt is leállhat.
 
-## Állapot
+## 4. Állapot
 
 ```cmd
 adb shell "su -c 'sh /data/local/tablet-panel-service/panel-capacity-service.sh status'"
@@ -68,7 +68,7 @@ A szolgáltatás utolsó 30 naplósora:
 adb shell "su -c 'tail -n 30 /data/local/tablet-panel-service/service.log'"
 ```
 
-## Letiltás és visszakapcsolás
+## 5. Letiltás és visszakapcsolás
 
 Letiltáskor az eredeti töltöttség visszatér; alacsony értéknél a tablet leállhat:
 

@@ -31,7 +31,7 @@ The reference panel runs a native client. The design prioritizes large controls,
 4. Print the [enclosure](hardware/README.md) after checking fit and your slicer's build area. The editable V2.5 source and older V2 STL/STEP archive are distinct revisions.
 5. For troubleshooting, use the [read-only ADB diagnostics](tools/README.md).
 
-![Architecture of Home Assistant and the tablet](docs/images/architecture.svg)
+![Architecture of Home Assistant and the tablet](docs/images/architecture.en.svg)
 
 ## Project status
 

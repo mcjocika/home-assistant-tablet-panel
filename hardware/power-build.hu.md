@@ -34,7 +34,7 @@ A vezetékek színe önmagában nem igazolja a funkciót vagy polaritást. A vé
 
 ## 4. Munkasorrend — reprodukálható normál (USB-tápos) panel
 
-1. Az ép akkumulátoros tablet szoftverét és működését munkapadon ellenőrizd; lásd [firmware](../docs/firmware.hu.md) és [setup](../docs/setup.hu.md).
+1. Az ép akkumulátoros tablet szoftverét és működését munkapadon ellenőrizd; lásd [Firmware telepítése](../docs/firmware.hu.md) és [Rendszerbeállítás](../docs/setup.hu.md).
 2. Hibás vagy púpos akkucsomagot ne tölts és ne bonts meg. A teljes akkucsomag kiemelése a készülékből szervizfeladat; kapcsolj ki, húzd ki a töltőt, és kövesd a [Tab 3 10.1 akkucsomagcsere-útmutatót](https://www.ifixit.com/Guide/Samsung%2BGalaxy%2BTab%2B3%2B10.1%2BBattery%2BReplacement/76459) a modellre egyezés ellenőrzése után. Ne vágd, szúrd át, melegítsd vagy rövidre zárd a cellákat; leadás engedélyezett gyűjtőhelyen.
 3. A normál megoldásnál megfelelő gyári akkumulátor és támogatott 5 V USB-töltő a tápellátás. Ne vezess 5 V USB-t a cellacsatlakozóra. A gyári akku és töltő állapotát ellenőrizd, biztosíts szellőzést.
 4. A [3D-keretet](README.hu.md) próbáld fel a tablet és USB-kábel méretéhez, biztosíts stabil fali rögzítést és tehermentesítést. Először asztalon próbáld ki az indítást és működést, majd szereld fel.
@@ -49,7 +49,7 @@ adb shell dumpsys battery
 adb shell cat /sys/class/power_supply/battery/uevent
 ```
 
-A level százalék, a voltage mV, a temperature tized °C. A kernel VOLTAGE_NOW értéke µV. A 100%-os kijelzés önmagában nem bizonyít megfelelő tápellátást.
+A töltöttség (`level`) százalék, a feszültség (`voltage`) mV, a hőmérséklet (`temperature`) tized °C. A kernel VOLTAGE_NOW értéke µV. A 100%-os kijelzés önmagában nem bizonyít megfelelő tápellátást.
 
 ## 6. Automatikus akkumulátorfelügyelet
 

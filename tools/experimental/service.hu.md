@@ -1,6 +1,6 @@
 # Battery Guard – folyamatos automatikus üzem
 
-[🇬🇧 English](service.md) · [Főoldal](../../README.hu.md) · [ADB eszközök](../README.md)
+[🇬🇧 English](service.md) · [Főoldal](../../README.hu.md) · [ADB eszközök](../README.hu.md)
 
 A szolgáltatás a V2 célzott töltöttség-felülbírálását használja, időkorlát nélkül. Csak megfelelő tápellátási adatok mellett tartja a panel által olvasott töltöttséget 100%-on. A független fuel gauge, feszültség, hőmérséklet és az akkumulátorállapot olvasása változatlan. A watchdog hibánál visszaállítja az eredeti töltöttségadatot; ugyanabban a rendszerindítási ciklusban nincs automatikus újrapróbálkozás. A napló automatikusan forog.
 

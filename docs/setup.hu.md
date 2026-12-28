@@ -40,7 +40,7 @@ Mentsd és küldd a kijelzőre, majd próbálj ki minden entitást. Médiát és
 
 ## 4. Opcionális ADB
 
-[Google platform-tools](https://developer.android.com/tools/releases/platform-tools). A régi vezeték nélküli ADB-t csak megbízható helyi hálózaton és átmenetileg használd; nincs modern transzportvédelme. Használat után kapcsold ki. A [diagnosztikai eszközök](../tools/README.md) csak olvasnak; nem módosítják az akkumulátoradatokat, és nem igényelnek rootot.
+[Google platform-tools](https://developer.android.com/tools/releases/platform-tools). A régi vezeték nélküli ADB-t csak megbízható helyi hálózaton és átmenetileg használd; nincs modern transzportvédelme. Használat után kapcsold ki. A [diagnosztikai eszközök](../tools/README.hu.md) csak olvasnak; nem módosítják az akkumulátoradatokat, és nem igényelnek rootot.
 
 ## 5. Keret, felszerelés
 

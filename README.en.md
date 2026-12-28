@@ -52,13 +52,13 @@ The standard installation uses an intact battery and supported USB charger. The 
 
 Starting the tablet may require fully disconnecting and restoring external power, followed by manual power-on. An accessible power switch is recommended. Manual startup after a power outage is expected to suffice but has not yet been verified.
 
-[Project status](docs/status.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE)
+[Project status](docs/status.en.md) · [Contributing](CONTRIBUTING.en.md) · [Security](SECURITY.en.md) · [License](LICENSE.en.md)
 
 ## License and credits
 
-Original scripts, example configurations and CAD in this repository are intended to be released under AGPL-3.0; see [LICENSE](LICENSE). Upstream Tile Screen and Tessera are separately licensed under AGPL-3.0 and belong to their authors. No upstream APK or modified binary is redistributed here. The project is unaffiliated with Samsung, Home Assistant, ESPHome or Autodesk.
+Original scripts, example configurations and CAD in this repository are intended to be released under AGPL-3.0; see [LICENSE](LICENSE.en.md). Upstream Tile Screen and Tessera are separately licensed under AGPL-3.0 and belong to their authors. No upstream APK or modified binary is redistributed here. The project is unaffiliated with Samsung, Home Assistant, ESPHome or Autodesk.
 
-Contributions, fit reports and reproducible problems are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) before posting logs.
+Contributions, fit reports and reproducible problems are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.en.md) and [SECURITY.md](SECURITY.en.md) before posting logs.
 
 ## 8. The result
 

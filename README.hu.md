@@ -6,7 +6,7 @@ Adj új életet egy régi tabletnek: teljes képernyős, érintésre optimalizá
 
 ![Valódi felszerelt tablet panel, privát kameraképek kitakarva](docs/images/build/mounted-panel-redacted.webp)
 
-*Felszerelt referenciapanel, 2026-12-24.*
+*Felszerelt referenciapanel.*
 
 **Dokumentáció:** [LineageOS telepítés](docs/firmware.hu.md) · [Tile Screen APK adatai](docs/app-build.md) · [Fényképes tápellátási dokumentáció](hardware/power-build.hu.md)
 
@@ -38,7 +38,9 @@ A referenciapanel natív klienssel működik. A nagy kezelőgombok mellett kamer
 - **A referenciaeszközön működik:** natív panel, Tessera kapcsolat és felszerelt fali tartó.
 - **Elérhető:** kétnyelvű dokumentáció, mintaprofilok, CAD források, korábbi nyomtatható STL/STEP csomag, eredeti illusztrációk és csak olvasó diagnosztikai eszközök.
 - **Még nincs itt:** az átadott módosított Tile Screen APK nyilvános kiadása és annak megfelelő forráskódja; kiadási állapot: a módosított forráskód közzététele függőben.
-- **Kísérleti:** akkumulátor nélküli táplálás és AC-állapotjelzés. Felügyelet nélküli 24/7 üzemre nincs igazolva, nem telepítési útmutató.
+- **Üzemelő referencia:** a folyamatos akkumulátorfelügyelet automatikusan elindult az újraindítás után. A hosszú távú teszt folyamatban van.
+
+A tablet indításához szükség lehet a külső tápellátás teljes megszakítására, majd visszakapcsolására és kézi bekapcsolásra. Hozzáférhető tápkapcsoló ajánlott. Áramszünet után a kézi indítás várhatóan elegendő, de még nem igazolt. A cellamentes táplálás tartós biztonsága még nem igazolt; a normál telepítéshez ép akkumulátor és támogatott töltő ajánlott.
 
 [Részletes állapot](docs/status.md) · [Tápellátási kutatás](docs/power-research.hu.md)
 

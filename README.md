@@ -31,7 +31,10 @@ Repurpose an old Android tablet as a native, touch-operated Home Assistant wall 
 | [V2 STL/STEP ZIP](hardware/legacy-v2/Galaxy_Tab3_V2_CN1509.zip) | Korábbi nyomtatható keret / Earlier printable enclosure |
 | [Magyar / Hungarian layout](layouts/jedi-example.hu.layout.json) | Tessera példaelrendezés / Example layout |
 | [Angol / English layout](layouts/jedi-example.en.layout.json) | Tessera példaelrendezés / Example layout |
+| [Állapot — Windows CMD](tools/jedi-status.cmd) | Battery status — Windows CMD |
+| [Állapot — Linux/macOS](tools/jedi-status.sh) | Battery status — shell |
 | [Akkumulátor-napló — Windows](tools/collect-battery.ps1) | Battery logger — PowerShell |
+| [Célzott V2 próba / Selective V2 trial](tools/experimental/README.md) | Felügyelt kísérleti eszköz / Supervised experimental tool |
 | [Akkumulátor-napló — Linux/macOS](tools/collect-battery.sh) | Battery logger — shell |
 
 ## Referenciakonfiguráció / Reference configuration

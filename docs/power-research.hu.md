@@ -48,7 +48,19 @@ A `/sys/class/power_supply/battery/capacity` fájl ideiglenes bind mountja 90 m�
 
 A LineageOS `healthd` [forráskódja](https://github.com/LineageOS/android_system_core/blob/cm-14.1/healthd/BatteryMonitor.cpp) külön olvassa a töltöttség- és védelmi adatokat. A `90userinit` script a `/data/local/userinit.sh` automatikus futtatását támogatja; tartós telepítés és automatikus újraindítás nem igazolt. A [felügyelt célzott próba](../tools/experimental/README.md) kísérleti.
 
-Az összetett próba 16:58:34-kor aktív volt: healthd 100%, 4,021 V, 35,9 °C; BatteryService tesztmód még aktív. Az eredetinek szánt bind-mount alias 100%-ot mutatott, a külön fuel gauge 1%-ot, a raw SOC 129-et. A V2 közvetlenül a független fuel gauge fájlokat olvassa. Az átállás még nem igazolt.
+Az összetett próba 16:58:34-kor aktív volt: healthd 100%, 4,021 V, 35,9 °C; BatteryService tesztmód még aktív. Az eredetinek szánt bind-mount alias 100%-ot mutatott, a külön fuel gauge 1%-ot, a raw SOC 129-et. A V2 közvetlenül a független fuel gauge fájlokat olvassa. Ez a V1-próba előtti állapot.
+
+### V2 átállás — 17:05:25 CET
+
+| Adat | Eredmény |
+|---|---|
+| Független fuel gauge (17:04:34) | 1%, raw SOC 129 |
+| Healthd (17:04:34) | 100%, 4,025 V, 36,0 °C |
+| BatteryService tesztmód visszaállítása (17:05:25) | RESTORED: OK |
+| BatteryService a visszaállítás után | 100%, 4,008 V, 36,1 °C, Good, present=true |
+| AC / USB / wireless | false / false / false |
+
+A BatteryService tesztmód megszűnt; a célzott V2 próba működött. Az élő adatfrissítés helyreállt. A 0% elérése, újraindítás és tartós 24/7 működés nem igazolt. A V2 kétórás felügyelt próba, 17:03:28-kor indult; automatikus indulás nincs telepítve.
 
 ## Működési rétegek
 

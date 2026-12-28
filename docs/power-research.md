@@ -48,7 +48,19 @@ A temporary bind mount over `/sys/class/power_supply/battery/capacity` passed a 
 
 LineageOS `healthd` [source](https://github.com/LineageOS/android_system_core/blob/cm-14.1/healthd/BatteryMonitor.cpp) reads charge level and safety telemetry separately. The `90userinit` script supports automatically executing `/data/local/userinit.sh`; permanent installation and automatic restart are not validated. The [supervised selective trial](../tools/experimental/README.md) is experimental.
 
-The combined trial was active at 16:58:34: healthd 100%, 4.021 V, 35.9 °C; BatteryService test mode still active. The attempted original-capacity bind alias showed 100%, while the independent fuel gauge reported 1% and raw SOC 129. V2 reads the independent fuel gauge files directly. The handover is not yet validated.
+The combined trial was active at 16:58:34: healthd 100%, 4.021 V, 35.9 °C; BatteryService test mode still active. The attempted original-capacity bind alias showed 100%, while the independent fuel gauge reported 1% and raw SOC 129. V2 reads the independent fuel gauge files directly. This was the V1 trial state.
+
+### V2 handover — 17:05:25 CET
+
+| Data | Result |
+|---|---|
+| Independent fuel gauge (17:04:34) | 1%, raw SOC 129 |
+| Healthd (17:04:34) | 100%, 4.025 V, 36.0 °C |
+| BatteryService test-mode restoration (17:05:25) | RESTORED: OK |
+| BatteryService after restoration | 100%, 4.008 V, 36.1 °C, Good, present=true |
+| AC / USB / wireless | false / false / false |
+
+BatteryService test mode ended; the selective V2 trial operated successfully. Live data updates were restored. Reaching 0%, reboot and long-term 24/7 operation remain unverified. V2 is a two-hour supervised trial started at 17:03:28; automatic startup is not installed.
 
 ## Functional layers
 

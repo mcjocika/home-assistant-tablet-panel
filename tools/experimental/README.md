@@ -1,90 +1,9 @@
-# Felügyelt, célzott töltöttségvizsgálat / Supervised selective capacity trial
+# Korábbi V2 próba / Earlier V2 trial
 
 ## Magyar
 
-A script kizárólag a `capacity` fájl olvasását helyettesíti ideiglenesen. A független fuel gauge értéke a `sec-fuelgauge/capacity` és `batt_read_raw_soc` fájlokból olvasható; az élő feszültség, hőmérséklet, health, present és töltőállapot változatlan. A BatteryService tesztmódját nem kapcsolja be, nem kapcsolja ki.
-
-| Paraméter | Érték |
-|---|---|
-| Futtatás | Root, felügyelt, legfeljebb 2 óra |
-| Működési tartomány | 3,95–4,12 V; 15–40 °C; Good; present=1 |
-| Határértéken kívül vagy hibánál | A watchdog visszaállítja az eredeti adatot |
-| Leállítás / lejárat | Eredeti töltöttség visszaállítása; alacsony értéknél a tablet leállhat |
-| Automatikus indítás | Nem telepített |
-
-A működési tartomány a referenciapróba megszakítási feltétele, nem a hardver minősített határértéke. [Tápellátási dokumentáció](../../hardware/power-build.hu.md).
-
-A 90 másodperces külön bind mount próba sikeres a GT-P5220 készüléken. Az első összetett script futott, de az eredeti értéknek szánt bind mount is 100%-ot jelzett. A független fuel gauge 1%, raw SOC 129 értéket jelzett. A javított V2 script készüléken elindult; 17:05:25-kor a korábbi BatteryService tesztmód kikapcsolása után 100%, 4,008 V és 36,1 °C volt a jelentett állapot. A tartós üzem és a 0% még nem igazolt.
+[Korábbi próba](README.hu.md) · [Jelenlegi folyamatos szolgáltatás](service.hu.md)
 
 ## English
 
-The script temporarily replaces reads of the `capacity` file only. The independent fuel gauge is read from `sec-fuelgauge/capacity` and `batt_read_raw_soc`; voltage, temperature, health, present and charger state remain live. It does not enable or disable BatteryService test mode.
-
-| Parameter | Value |
-|---|---|
-| Execution | Root, supervised, up to 2 hours |
-| Operating window | 3.95–4.12 V; 15–40 °C; Good; present=1 |
-| Out of range or fault | Watchdog restores the original reading |
-| Stop / expiry | Restores original capacity; low level may shut down the tablet |
-| Automatic startup | Not installed |
-
-The operating window defines reference trial abort conditions, not certified hardware limits. [Power documentation](../../hardware/power-build.md).
-
-The separate 90-second bind-mount probe passed on the GT-P5220. The first combined trial ran but the original-capacity bind alias also read 100%. Independent fuel gauge reported 1%, raw SOC 129. The revised V2 script started on the device; at 17:05:25 after ending the previous BatteryService test mode it reported 100%, 4.008 V and 36.1 °C. Long-term service and 0% remain unverified.
-
-
-## Műveletek (magyar)
-
-A script feltöltése:
-
-```cmd
-adb push panel-capacity-trial.sh /data/local/tmp/
-```
-
-A V2 próba indítása:
-
-```cmd
-adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh start'"
-```
-
-Állapot, healthd, BatteryService és az utolsó naplósorok:
-
-```cmd
-adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh status'"
-```
-
-Próba leállítása (eredeti töltöttség visszaállítása):
-
-```cmd
-adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh stop'"
-```
-
-[Automatikus indítás telepítése](boot.hu.md).
-
-## Operations (English)
-
-Push the script:
-
-```cmd
-adb push panel-capacity-trial.sh /data/local/tmp/
-```
-
-Start the V2 trial:
-
-```cmd
-adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh start'"
-```
-
-Status, healthd, BatteryService and recent log lines:
-
-```cmd
-adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh status'"
-```
-
-Stop the trial (restore original capacity):
-
-```cmd
-adb shell "su -c 'sh /data/local/tmp/panel-capacity-trial.sh stop'"
-```
-
-[Install automatic startup](boot.md).
+[Earlier trial](README.en.md) · [Current continuous service](service.md)

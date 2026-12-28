@@ -24,7 +24,7 @@ The Tile Screen 0.30.1-based client and Tessera Manager 0.4.133 connect the tabl
 
 - [Installation and pairing](docs/setup.md)
 - [English example layout](layouts/panel-example.en.layout.json)
-- [Application details](docs/app-build.md)
+- [Application details](docs/app-build.en.md)
 - [Media](home-assistant/README.md)
 
 ## 5. Designing the wall enclosure

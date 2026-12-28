@@ -33,22 +33,58 @@ The operating window defines reference trial abort conditions, not certified har
 The separate 90-second bind-mount probe passed on the GT-P5220. The first combined trial ran but the original-capacity bind alias also read 100%. Independent fuel gauge reported 1%, raw SOC 129. The revised V2 script started on the device; at 17:05:25 after ending the previous BatteryService test mode it reported 100%, 4.008 V and 36.1 °C. Long-term service and 0% remain unverified.
 
 
-## Műveletek / Operations
+## Műveletek (magyar)
 
-ADB platform-tools directory; selected device via `ANDROID_SERIAL` if needed.
+A script feltöltése:
 
 ```cmd
 adb push jedi-capacity-trial.sh /data/local/tmp/
+```
+
+A V2 próba indítása:
+
+```cmd
 adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh start'"
+```
+
+Állapot, healthd, BatteryService és az utolsó naplósorok:
+
+```cmd
 adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh status'"
 ```
 
-Leállítás / Stop (az eredeti töltöttség visszatérése leállást okozhat / restoration of original capacity may trigger shutdown):
+Próba leállítása (eredeti töltöttség visszaállítása):
 
 ```cmd
 adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh stop'"
 ```
 
-A script nem módosítja a BatteryService tesztmódját és nem telepít automatikus indítást. Ha korábbi BatteryService tesztmód fut, az átállás előtt ellenőrizd a `healthd` jelentett töltöttségét és a V2 `TRIAL_ACTIVE` állapotát. A referencia készüléken a 90userinit támogatja a `/data/local/userinit.sh` indítást; ennek tartós használata nincs validálva.
+[Automatikus indítás telepítése](boot.hu.md).
 
-The script does not change BatteryService test mode or install automatic startup. If an earlier BatteryService test mode is active, verify the level reported by healthd and V2 `TRIAL_ACTIVE` before handover. On the reference device, 90userinit supports launching `/data/local/userinit.sh`; permanent use has not been validated.
+## Operations (English)
+
+Push the script:
+
+```cmd
+adb push jedi-capacity-trial.sh /data/local/tmp/
+```
+
+Start the V2 trial:
+
+```cmd
+adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh start'"
+```
+
+Status, healthd, BatteryService and recent log lines:
+
+```cmd
+adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh status'"
+```
+
+Stop the trial (restore original capacity):
+
+```cmd
+adb shell "su -c 'sh /data/local/tmp/jedi-capacity-trial.sh stop'"
+```
+
+[Install automatic startup](boot.md).

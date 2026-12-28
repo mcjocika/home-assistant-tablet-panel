@@ -1,58 +1,179 @@
-# ADB diagnosztika / ADB diagnostics
+# ADB eszközök / ADB tools
 
 [Magyar](#magyar) · [English](#english)
 
-## Fájlok / Files
-
-| Fájl / File | Magyar | English |
-|---|---|---|
-| [jedi-status.cmd](jedi-status.cmd) | Egyszeri állapot (Windows CMD) | One-shot status (Windows CMD) |
-| [jedi-status.sh](jedi-status.sh) | Egyszeri állapot (Linux/macOS) | One-shot status (Linux/macOS) |
-| [collect-battery.ps1](collect-battery.ps1) | Időszakos napló (Windows PowerShell) | Periodic logging (Windows PowerShell) |
-| [collect-battery.sh](collect-battery.sh) | Időszakos napló (Linux/macOS) | Periodic logging (Linux/macOS) |
-| [jedi-capacity-trial.sh](experimental/jedi-capacity-trial.sh) | Célzott, felügyelt V2 próba (Android root) | Selective supervised V2 trial (Android root) |
-| [Kísérleti útmutató / Experimental guide](experimental/README.md) | Indítás, állapot, visszaállítás | Start, status, restoration |
-
 ## Magyar
 
-Telepítsd a [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools) csomagot. Csatlakozz a saját tablethez USB-n vagy megbízható helyi hálózaton. A naplózók csak olvasnak; root nem szükséges.
+A parancsokhoz [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools) szükséges. A naplózók és az állapotlekérdezések csak olvasnak; több eszköznél állítsd be az `ANDROID_SERIAL` változót. A következő fájlparancsokat a repository gyökérkönyvtárából futtasd, a platform-tools legyen a PATH-ban.
 
-Egyszeri állapot (Windows CMD): `tools\jedi-status.cmd`; Linux/macOS: `sh tools/jedi-status.sh`. A naplózók a külön fuel gauge adatokat is rögzítik, ha a fájlok rendelkezésre állnak. A célzott felülbírálás közben a `POWER_SUPPLY_CAPACITY` és a külön `capacity` fájl értéke eltérhet, mert a kernel uevent és a sysfs olvasás külön útvonal.
+### Kapcsolat ellenőrzése
 
-**Windows PowerShell**
+Csatlakoztatott eszközök listája:
+
+```cmd
+adb devices
+```
+
+Android build és kernel verzió:
+
+```cmd
+adb shell getprop ro.build.display.id
+adb shell uname -a
+```
+
+### Akkumulátor és tápellátás
+
+Android rendszer által látott akkumulátorállapot:
+
+```cmd
+adb shell dumpsys battery
+```
+
+Healthd közvetlen adatai:
+
+```cmd
+adb shell dumpsys batteryproperties
+```
+
+Kernel akkumulátor-telemetria:
+
+```cmd
+adb shell cat /sys/class/power_supply/battery/uevent
+```
+
+A célzott felülbírálással érintett kapacitásérték:
+
+```cmd
+adb shell cat /sys/class/power_supply/battery/capacity
+```
+
+Független fuel gauge töltöttség és nyers SOC a referencia GT-P5220 készüléken:
+
+```cmd
+adb shell cat /sys/class/power_supply/sec-fuelgauge/capacity
+adb shell cat /sys/class/power_supply/battery/batt_read_raw_soc
+```
+
+Az összes fenti akkumulátoradat egyetlen parancsban, Windows CMD-ből ([jedi-status.cmd](jedi-status.cmd)):
+
+```cmd
+tools\jedi-status.cmd
+```
+
+Linux/macOS ([jedi-status.sh](jedi-status.sh)):
+
+```sh
+sh tools/jedi-status.sh
+```
+
+### Időszakos naplózás
+
+20 minta, percenként, Windows PowerShell ([collect-battery.ps1](collect-battery.ps1)):
 
 ```powershell
 .\tools\collect-battery.ps1 -Samples 20 -IntervalSeconds 60 -OutputFile battery-log.txt
 ```
 
-**Linux / macOS**
+Linux/macOS ([collect-battery.sh](collect-battery.sh)):
 
 ```sh
 sh tools/collect-battery.sh 20 60 battery-log.txt
 ```
 
-Több eszköznél állítsd be az `ANDROID_SERIAL` változót. Megszakítás: Ctrl+C. Nyers személyes naplókat ne publikálj.
+A naplóban a független fuel gauge értékei is szerepelnek, ha elérhetők. A kernel uevent és a külön felülbírált capacity olvasása eltérhet.
 
-A külön [kísérleti célzott próba](experimental/README.md) nem naplózó, rootot és felügyeletet igényel.
+### Célzott Battery Guard V2
+
+A [V2 felügyelt próba](experimental/README.md#magyar) csak a töltöttség olvasását módosítja. A fájl feltöltése, indítása, állapotlekérdezése és leállítása külön parancsokkal elérhető a hivatkozott útmutatóban.
+
+### Automatikus indítás
+
+A [boot-telepítő útmutatója](experimental/boot.hu.md) tartalmazza a letöltési, telepítési és ellenőrzési parancsokat. Az első automatikus próba 10 órás.
 
 ## English
 
-Install [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools). Connect to your own tablet using USB or a trusted local network. Loggers are read-only and do not require root.
+The commands require [Google Platform Tools](https://developer.android.com/tools/releases/platform-tools). Loggers and status queries are read-only; set `ANDROID_SERIAL` if multiple devices are connected. Run file commands from the repository root with platform-tools on PATH.
 
-One-shot status (Windows CMD): `tools\jedi-status.cmd`; Linux/macOS: `sh tools/jedi-status.sh`. Loggers also record separate fuel-gauge readings where available. During selective override, `POWER_SUPPLY_CAPACITY` and the separate `capacity` file may differ because kernel uevents and sysfs reads use separate paths.
+### Connection check
 
-**Windows PowerShell**
+List connected devices:
+
+```cmd
+adb devices
+```
+
+Android build and kernel version:
+
+```cmd
+adb shell getprop ro.build.display.id
+adb shell uname -a
+```
+
+### Battery and power
+
+Battery state reported by Android:
+
+```cmd
+adb shell dumpsys battery
+```
+
+Direct healthd data:
+
+```cmd
+adb shell dumpsys batteryproperties
+```
+
+Kernel battery telemetry:
+
+```cmd
+adb shell cat /sys/class/power_supply/battery/uevent
+```
+
+Capacity value affected by selective override:
+
+```cmd
+adb shell cat /sys/class/power_supply/battery/capacity
+```
+
+Independent fuel-gauge charge level and raw SOC on the reference GT-P5220:
+
+```cmd
+adb shell cat /sys/class/power_supply/sec-fuelgauge/capacity
+adb shell cat /sys/class/power_supply/battery/batt_read_raw_soc
+```
+
+All battery readings above in one command, Windows CMD ([jedi-status.cmd](jedi-status.cmd)):
+
+```cmd
+tools\jedi-status.cmd
+```
+
+Linux/macOS ([jedi-status.sh](jedi-status.sh)):
+
+```sh
+sh tools/jedi-status.sh
+```
+
+### Periodic logging
+
+20 samples, one per minute, Windows PowerShell ([collect-battery.ps1](collect-battery.ps1)):
 
 ```powershell
 .\tools\collect-battery.ps1 -Samples 20 -IntervalSeconds 60 -OutputFile battery-log.txt
 ```
 
-**Linux / macOS**
+Linux/macOS ([collect-battery.sh](collect-battery.sh)):
 
 ```sh
 sh tools/collect-battery.sh 20 60 battery-log.txt
 ```
 
-Set `ANDROID_SERIAL` if multiple devices are connected. Stop with Ctrl+C. Do not publish unredacted personal logs.
+Independent fuel-gauge readings are included if available. The kernel uevent and separate overridden capacity reading may differ.
 
-The separate [experimental selective trial](experimental/README.md) is not a logger and requires root and supervision.
+### Selective Battery Guard V2
+
+The [supervised V2 trial](experimental/README.md#english) changes only the reported capacity read. The linked guide contains push, start, status and stop commands.
+
+### Automatic startup
+
+The [boot installer guide](experimental/boot.md) contains download, installation and verification commands. The first automatic trial lasts ten hours.

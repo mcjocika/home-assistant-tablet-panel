@@ -14,6 +14,8 @@ Nagy kezelőgombok, óra, időjárás, termosztát, világítás, energia, zene,
 
 Large controls, clock, weather, climate, lighting, energy, music, radio and quick access to seven cameras. To reduce the load on older hardware, at most two camera images refresh periodically at once.
 
+<img width="1586" height="992" alt="jedi-panel-concept" src="https://github.com/user-attachments/assets/2b8760b0-bcac-4559-ab76-aabfb3bd0781" />
+
 ![Rendszerkoncepció / System architecture](docs/images/architecture.svg)
 
 ## 3. A tablet előkészítése / Preparing the tablet
